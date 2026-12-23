@@ -4,6 +4,9 @@
  */
 var VISITS = 'visits';
 var LHANS = 'lhans';
+var ROSTER = 'roster';
+var BUILTIN = 35; // the 35 original lhans live in the web page; new ones get ids from 36
+var MAXID = 9999;
 
 function sheet_(name, headers) {
   var ss = SpreadsheetApp.getActive();
@@ -21,6 +24,7 @@ function visitsSheet_() {
   return s;
 }
 function lhansSheet_() { return sheet_(LHANS, ['id', 'birthday', 'guardian']); }
+function rosterSheet_() { return sheet_(ROSTER, ['id', 'name', 'color']); }
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -41,14 +45,17 @@ function all_() {
       return {
         id: text_(r[0]),
         date: text_(r[1]),
-        ids: text_(r[2]).split(',').map(Number).filter(function (n) { return n >= 1 && n <= 35; }),
+        ids: text_(r[2]).split(',').map(Number).filter(function (n) { return n >= 1 && n <= MAXID; }),
         at: Number(r[3]) || 0
       };
     });
   var l = lhansSheet_().getDataRange().getValues().slice(1)
     .filter(function (r) { return r[0]; })
     .map(function (r) { return { id: Number(r[0]), birthday: text_(r[1]), guardian: text_(r[2]) }; });
-  return { visits: v, lhans: l };
+  var ro = rosterSheet_().getDataRange().getValues().slice(1)
+    .filter(function (r) { return r[0]; })
+    .map(function (r) { return { id: Number(r[0]), name: text_(r[1]), color: text_(r[2]) }; });
+  return { visits: v, lhans: l, roster: ro };
 }
 
 function doGet() {
@@ -68,7 +75,7 @@ function doPost(e) {
 
     if (body.action === 'add') {
       var date = String(body.date || '');
-      var ids = (body.ids || []).map(Number).filter(function (n) { return n >= 1 && n <= 35 && n % 1 === 0; });
+      var ids = (body.ids || []).map(Number).filter(function (n) { return n >= 1 && n <= MAXID && n % 1 === 0; });
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !ids.length) return json_({ ok: false, error: 'invalid' });
       visitsSheet_().appendRow([Utilities.getUuid().slice(0, 8), date, ids.join(','), Date.now()]);
       return json_({ ok: true });
@@ -85,7 +92,7 @@ function doPost(e) {
 
     if (body.action === 'setInfo') {
       var id = Number(body.id);
-      if (!(id >= 1 && id <= 35)) return json_({ ok: false, error: 'invalid' });
+      if (!(id >= 1 && id <= MAXID)) return json_({ ok: false, error: 'invalid' });
       var ls = lhansSheet_();
       var data = ls.getDataRange().getValues();
       var row = [id, safe_(body.birthday, 60), safe_(body.guardian, 80)];
@@ -93,6 +100,29 @@ function doPost(e) {
         if (Number(data[j][0]) === id) { ls.getRange(j + 1, 1, 1, 3).setValues([row]); return json_({ ok: true }); }
       }
       ls.appendRow(row);
+      return json_({ ok: true });
+    }
+
+    if (body.action === 'addLhan') {
+      var name = String(body.name || '').trim().slice(0, 40);
+      if (!name) return json_({ ok: false, error: 'invalid' });
+      var color = /^#[0-9a-fA-F]{6}$/.test(String(body.color || '')) ? String(body.color) : '#8fd0ff';
+      var rs = rosterSheet_();
+      var maxId = BUILTIN;
+      rs.getDataRange().getValues().slice(1).forEach(function (r) { maxId = Math.max(maxId, Number(r[0]) || 0); });
+      if (maxId >= MAXID) return json_({ ok: false, error: 'full' });
+      rs.appendRow([maxId + 1, safe_(name, 40), color]);
+      return json_({ ok: true, id: maxId + 1 });
+    }
+
+    if (body.action === 'deleteLhan') {
+      var lid = Number(body.id);
+      if (!(lid > BUILTIN)) return json_({ ok: false, error: 'invalid' });
+      var ds = rosterSheet_();
+      var rr = ds.getDataRange().getValues();
+      for (var k = rr.length - 1; k >= 1; k--) {
+        if (Number(rr[k][0]) === lid) { ds.deleteRow(k + 1); break; }
+      }
       return json_({ ok: true });
     }
 
