@@ -154,3 +154,22 @@ h2{margin:0;font-size:22px;font-weight:700;font-family:'Fredoka','Anuphan',sans-
 .overlay::-webkit-scrollbar,.modal::-webkit-scrollbar,.tl::-webkit-scrollbar,#manage::-webkit-scrollbar,.chosen::-webkit-scrollbar{display:none}
 
 [data-lid]{cursor:pointer}
+
+/* popup: header (name + close) stays visible, one scroll area only */
+.modal{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+.mhead{position:sticky;top:0;z-index:3;background:#fff;padding:6px 0 12px;margin-top:-6px;border-bottom:2px solid #eef4fc}
+.tl{max-height:none;overflow:visible;padding-right:0}
+@media(max-width:600px){.modal{padding:22px 18px 22px}.mhead{gap:12px}.mhead img{width:72px;height:72px}.mhead h2{font-size:24px}}
+
+/* popup that fits the screen: header fixed, only the body scrolls */
+#modal{display:flex;flex-direction:column;overflow:hidden;padding:20px 22px 0;gap:10px;max-height:min(720px,calc(100dvh - 32px))}
+#modal .mhead{position:static;margin:0;padding:0 0 10px;border-bottom:2px solid #eef4fc;gap:14px}
+#modal .mhead img{width:72px;height:72px}
+#modal .mhead h2{font-size:24px}
+.mbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:4px 0 22px;scrollbar-width:none}
+.mbody::-webkit-scrollbar{display:none}
+#modal .info>div,#modal .field{padding:9px 12px}
+#modal .info strong{font-size:15px}
+.wdbars{height:92px}
+.wdbars .bar{max-width:30px}
+@media(max-width:600px){#modal{padding:16px 16px 0}#modal .mhead img{width:60px;height:60px}#modal .mhead h2{font-size:21px}}
