@@ -10,7 +10,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #1f6fe5;outline-offse
 .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:24px 20px 150px;display:flex;flex-direction:column;gap:24px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.brand img{width:52px;height:52px;border-radius:50%}
 .brand span{font-family:'Fredoka','Anuphan',sans-serif;font-weight:600;font-size:20px;color:#0f4aa8}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .pill{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #fff;background:#fff;color:#12305c;font-weight:600;font-size:15px;box-shadow:0 4px 0 rgba(90,150,220,.25)}
