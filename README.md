@@ -93,3 +93,16 @@ id,name,color
 - ข้อมูลทั้งหมด (CSV และ Sheet) เป็นสาธารณะ ใครเปิดลิงก์ก็อ่านได้ ใส่เฉพาะที่ยอมให้คนเห็น เช่น วันเกิดและชื่อผู้ปกครอง
 - ถ้าไม่ได้ตั้งค่า `config.js` เว็บบน Vercel จะเป็นแบบอ่านอย่างเดียวจาก CSV และไม่มีโหมดแอดมิน
 - เปิด `index.html` ในเครื่องหรือที่ localhost จะมีโหมดแอดมินที่เก็บข้อมูลไว้ในเบราว์เซอร์นั้นเท่านั้น ใช้ลองดูหน้าตา
+
+## อัปเดต Apps Script จากเครื่อง (ไม่ต้องก๊อปวางเอง)
+
+หน้าเว็บแก้โค้ดฝั่ง Google เองไม่ได้ (เพื่อความปลอดภัย) แต่ใช้ `clasp` ส่งโค้ดจากเครื่องขึ้นไปได้ด้วยคำสั่งเดียว
+
+ตั้งค่าครั้งแรก:
+1. เปิด https://script.google.com/home/usersettings แล้วเปิด **Google Apps Script API**
+2. `npm run script:login` (เปิดเบราว์เซอร์ให้อนุญาต)
+3. คัดลอก `apps-script/.clasp.json.example` เป็น `apps-script/.clasp.json` แล้วใส่ Script ID (ใน Apps Script: Project Settings > IDs > Script ID)
+
+ทุกครั้งที่แก้ `apps-script/Code.gs`:
+- `npm run script:push` ส่งโค้ดขึ้นไป แล้ว Deploy > Manage deployments > Edit > New version หนึ่งครั้ง
+- หรือส่ง + deploy เป็นเวอร์ชันใหม่บน URL เดิมเลย: `npm run script:deploy --id=DEPLOYMENT_ID` (Deployment ID ดูได้ใน Manage deployments)

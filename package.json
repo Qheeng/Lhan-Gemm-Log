@@ -1,0 +1,9 @@
+{
+  "name": "lhan-gemm-cafe-log",
+  "private": true,
+  "scripts": {
+    "script:login": "npx --yes @google/clasp login",
+    "script:push": "cd apps-script && npx --yes @google/clasp push -f",
+    "script:deploy": "cd apps-script && npx --yes @google/clasp push -f && npx --yes @google/clasp deploy -i %npm_config_id% -d \"update\""
+  }
+}
