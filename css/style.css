@@ -149,3 +149,8 @@ h2{margin:0;font-size:22px;font-weight:700;font-family:'Fredoka','Anuphan',sans-
 .wdbars .top .bar{box-shadow:0 0 0 3px #12305c}
 .wdbars .top{color:#12305c}
 .tli .top .wdbadge{color:#12305c;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600;background:#e8f1ff}
+
+.overlay,.modal,.tl,#manage,.chosen,.toolbar .chosen{scrollbar-width:none;-ms-overflow-style:none}
+.overlay::-webkit-scrollbar,.modal::-webkit-scrollbar,.tl::-webkit-scrollbar,#manage::-webkit-scrollbar,.chosen::-webkit-scrollbar{display:none}
+
+[data-lid]{cursor:pointer}
