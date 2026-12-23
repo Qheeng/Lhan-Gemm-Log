@@ -135,3 +135,5 @@ h2{margin:0;font-size:22px;font-weight:700;font-family:'Fredoka','Anuphan',sans-
 .grid{overflow-anchor:none}
 #moreAdmin summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){.toolbar{padding:10px 12px}.toolbar .pick-row label{display:none}}
+
+.grid{align-content:start}
