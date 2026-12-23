@@ -259,7 +259,25 @@ function im(id,size){return h('img',{src:img(id),alt:NAMES[id-1],title:NAMES[id-
 var now=new Date();
 var S={lang:'th',owner:false,pick:false,visits:[],info:{},picked:[],date:ymd(now),calY:now.getFullYear(),calM:now.getMonth(),selDay:'',profile:0,loaded:false,dbOk:null,slow:false,delArm:''};
 try{var sv=localStorage.getItem('lgc-lang');if(sv==='en'||sv==='th')S.lang=sv}catch(e){}
+S.csvVisits=[];S.apiVisits=[];S.csvInfo={};S.dbInfo={};
 var db=null,api=null,adminKey='';
+function mergeData(){S.visits=S.csvVisits.concat(S.apiVisits);var m={};[S.csvInfo,S.dbInfo].forEach(function(src){Object.keys(src).forEach(function(id){var cur=m[id]||{birthday:'',guardian:''};m[id]={birthday:src[id].birthday||cur.birthday,guardian:src[id].guardian||cur.guardian}})});S.info=m}
+function parseCsv(text){var rows=[],row=[],f='',q=false;text=text.replace(/^\uFEFF/,'');
+for(var i=0;i<text.length;i++){var c=text[i];
+if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(function(x){return x.trim()}))rows.push(row);row=[]}else f+=c}
+row.push(f);if(row.some(function(x){return x.trim()}))rows.push(row);return rows}
+function norm(x){return String(x).toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7fø]/g,'')}
+var NIDX={};NAMES.forEach(function(n,i){NIDX[norm(n)]=i+1});
+function lhanId(x){x=String(x).trim();if(/^\d+$/.test(x)){var n=+x;return n>=1&&n<=35?n:0}return NIDX[norm(x)]||0}
+function fixDate(x){var m=String(x).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]):''}
+async function loadCsv(path){try{var r=await fetch(path+'?t='+Date.now());if(!r.ok)return [];return parseCsv(await r.text()).slice(1)}catch(e){return []}}
+async function loadCsvData(){
+var v=await loadCsv('data/visits.csv'),l=await loadCsv('data/lhans.csv');
+S.csvVisits=v.map(function(r,i){var date=fixDate(r[0]||''),ids=[];String(r[1]||'').split(/[;|]/).forEach(function(n){var id=lhanId(n);if(id&&ids.indexOf(id)<0)ids.push(id);else if(n.trim()&&!id)console.warn('visits.csv: unknown lhan "'+n.trim()+'" on row '+(i+2))});
+if(!date||!ids.length){if(r.join('').trim())console.warn('visits.csv: skipped row '+(i+2));return null}return {id:'csv'+i,date:date,ids:ids,at:0,csv:true}}).filter(Boolean);
+var info={};l.forEach(function(r,i){var id=lhanId(r[0]||'');if(!id){if(r.join('').trim())console.warn('lhans.csv: unknown lhan on row '+(i+2));return}info[id]={birthday:String(r[1]||'').trim().slice(0,60),guardian:String(r[2]||'').trim().slice(0,80)}});
+S.csvInfo=info;mergeData()}
 function T(){return S.lang==='th'?TH:EN}
 function MS(){return S.lang==='th'?MSTH:MSEN}
 function fmt(d){var y=+d.slice(0,4),m=+d.slice(5,7)-1,dd=+d.slice(8,10);return S.lang==='th'?dd+' '+MS()[m]+' '+y:MS()[m]+' '+dd+', '+y}
@@ -305,7 +323,7 @@ function renderRecent(){var t=T(),box=$('recent');box.textContent='';
 var rows=S.visits.slice().sort(function(a,b){return b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)}).slice(0,5);
 if(!rows.length){box.appendChild(h('div',{class:'empty',text:t.noRecent}));return}
 rows.forEach(function(v){var kids=[h('div',{class:'in'},[h('span',{class:'d',text:fmt(v.date)}),h('div',{class:'av'},v.ids.map(function(x){return im(x,34)}))])];
-if(S.owner&&S.pick)kids.push(h('button',{type:'button',class:'del','aria-label':t.remove,text:'×',onclick:function(){delVisit(v.id)}}));
+if(S.owner&&S.pick&&!v.csv)kids.push(h('button',{type:'button',class:'del','aria-label':t.remove,text:'×',onclick:function(){delVisit(v.id)}}));
 box.appendChild(h('div',{class:'rec'},kids))})}
 function renderGrid(){var st=stats(),t=T(),g=$('grid');g.textContent='';
 $('gridHint').textContent=(S.owner&&S.pick)?t.tapPick:t.tapView;
@@ -338,7 +356,7 @@ function closeProfile(){S.profile=0;$('overlay').hidden=true}
 function guard(){if(!db||!S.owner){toast(T().failed);return false}return true}
 async function saveVisit(){var t=T();if(!guard())return;if(!S.picked.length){toast(t.needPick);return}if(!S.date)return;
 var btn=$('saveBtn');btn.disabled=true;
-try{await db.collection('visits').add({date:S.date,ids:S.picked.slice().sort(function(a,b){return a-b}),at:Date.now()});
+try{await db.collection('visits').add({date:S.date,ids:S.picked.slice(),at:Date.now()});
 var p=S.date.split('-');S.calY=+p[0];S.calM=+p[1]-1;S.picked=[];toast(t.saved);renderAll()}catch(e){toast(t.failed)}
 renderPicked()}
 async function delVisit(id){if(!guard())return;
@@ -385,18 +403,21 @@ collection:function(col){return {add:function(x){return post({action:'add',date:
 onSnapshot:function(next,error){subs[col].push({next:next,error:error});if(okOnce)setTimeout(function(){next(snapOf(col))},0);poll();return function(){}}}},
 doc:function(path){var p=path.split('/');return {delete:function(){return post({action:'delete',id:p[1]})},set:function(x){return post({action:'setInfo',id:+p[1],birthday:x.birthday,guardian:x.guardian})}}}}}
 function subscribe(){
-db.collection('visits').onSnapshot(function(snap){S.visits=snap.docs.map(validVisit).filter(Boolean);if(!snap.metadata.fromCache){S.loaded=true;S.slow=false;clearTimeout(slowT)}
+db.collection('visits').onSnapshot(function(snap){S.apiVisits=snap.docs.map(validVisit).filter(Boolean);mergeData();if(!snap.metadata.fromCache){S.loaded=true;S.slow=false;clearTimeout(slowT)}
 renderStatus();renderTop();renderCal();renderRecent();renderGrid();if(S.profile)renderModal(false)},function(){S.slow=true;renderStatus()});
 db.collection('lhans').onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){var x=d.data()||{},id=+d.id;if(id>=1&&id<=35)m[id]={birthday:String(x.birthday||'').slice(0,60),guardian:String(x.guardian||'').slice(0,80)}});
-S.info=m;if(S.profile)renderModal(false)},function(){})}
+S.dbInfo=m;mergeData();if(S.profile)renderModal(false)},function(){})}
 async function start(){
 if(!window.claude||!window.claude.use){
+await loadCsvData();renderAll();
 if(window.LGC_API_URL){db=api=sheetDb(window.LGC_API_URL);S.dbOk=true;
 var kept='';try{kept=localStorage.getItem('lgc-key')||''}catch(e){}
 S.canTry=!!kept||location.hash==='#admin';renderStatus();renderAdminUi();subscribe();
 if(kept){adminKey=kept;if(await api.check()){S.owner=true;renderAdminUi();renderAll()}else{adminKey='';try{localStorage.removeItem('lgc-key')}catch(e){}}}
 return}
-db=localDb();S.owner=true;S.dbOk=true;renderStatus();renderAdminUi();subscribe();return}
+var local=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if(local){db=localDb();S.owner=true;S.dbOk=true;renderStatus();renderAdminUi();subscribe();return}
+S.dbOk=true;S.loaded=true;clearTimeout(slowT);renderAll();return}
 try{db=await window.claude.use('db')}catch(e){db=null}
 if(!db){S.dbOk=false;clearTimeout(slowT);renderStatus();return}
 S.dbOk=true;renderStatus();

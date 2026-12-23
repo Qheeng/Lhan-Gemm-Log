@@ -15,14 +15,18 @@ function sheet_(name, headers) {
   }
   return s;
 }
-function visitsSheet_() { return sheet_(VISITS, ['id', 'date', 'ids', 'at']); }
+function visitsSheet_() {
+  var s = sheet_(VISITS, ['id', 'date', 'ids', 'at']);
+  s.getRange(1, 2, s.getMaxRows(), 2).setNumberFormat('@'); // keep date and ids as plain text
+  return s;
+}
 function lhansSheet_() { return sheet_(LHANS, ['id', 'birthday', 'guardian']); }
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 function text_(v) {
-  if (v instanceof Date) return Utilities.formatDate(v, 'UTC', 'yyyy-MM-dd');
+  if (v instanceof Date) return Utilities.formatDate(v, SpreadsheetApp.getActive().getSpreadsheetTimeZone(), 'yyyy-MM-dd');
   return String(v == null ? '' : v);
 }
 function safe_(v, max) {
