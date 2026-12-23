@@ -9,7 +9,7 @@ hist:'ประวัติการมาคาเฟ่',saveInfo:'บัน�
 slow:'ยังติดต่อฐานข้อมูลไม่ได้ ข้อมูลที่เห็นอาจไม่ล่าสุด',nodb:'หน้านี้ต้องเข้าสู่ระบบ Claude ก่อนจึงจะดูข้อมูลได้',noData:'ยังไม่มีการบันทึกการมาคาเฟ่',
 noRecent:'ยังไม่มีรายการ',dayHint:'แตะวันที่ที่มีจุดสี เพื่อดูว่าหลานตัวไหนมา',came:'หลานที่มา',prev:'เดือนก่อนหน้า',next:'เดือนถัดไป',close:'ปิด',
 remove:'ลบรายการนี้',tapView:'แตะหลานแต่ละตัวเพื่อดูโปรไฟล์และสถิติ',tapPick:'โหมดแอดมิน: แตะเพื่อเลือกหลานที่มาในวันนั้น',
-saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการแก้ไข',editing:'กำลังแก้ไขรายการวันที่ ',saveEdit:'บันทึกการแก้ไข',addLhanTitle:'เพิ่มหลานใหม่',newName:'ชื่อหลาน',newColor:'สีประจำตัว',addLhan:'เพิ่มหลาน',addLhanHint:'หลานใหม่จะใช้วงกลมสีกับตัวอักษรแรกของชื่อไปก่อน ถ้าจะใส่รูป ให้นำไฟล์ PNG ไปไว้ในโฟลเดอร์ img แล้วตั้งชื่อเป็น p ตามด้วยเลขรหัส เช่น p36.png (เลขรหัสดูได้ใน Sheet แท็บ roster)',manage:'จัดการรายการที่บันทึกไว้',edit:'แก้ไข',del:'ลบ',delLhan:'ลบหลานตัวนี้',needName:'ใส่ชื่อหลานก่อน',dupName:'มีชื่อนี้อยู่แล้ว',editInfo:'แก้ข้อมูล',noManage:'ยังไม่มีรายการ',confirmShort:'ยืนยันลบ?',csvTag:'จากไฟล์ CSV',loginTitle:'เข้าสู่โหมดแอดมิน',cancel:'ยกเลิก',search:'ค้นหาชื่อหลาน…',noMatch:'ไม่พบหลานที่ค้นหา',saving:'กำลังบันทึก…',checking:'กำลังตรวจสอบรหัส…',removing:'กำลังลบ…',adminKey:'รหัสแอดมิน',unlock:'เข้าสู่ระบบ',wrongKey:'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้',failed:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',needPick:'เลือกหลานอย่างน้อย 1 ตัวก่อน',confirmDel:'ลบอีกครั้งเพื่อยืนยัน',deleted:'ลบแล้ว',
+saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการแก้ไข',editing:'กำลังแก้ไขรายการวันที่ ',saveEdit:'บันทึกการแก้ไข',addLhanTitle:'เพิ่มหลานใหม่',newName:'ชื่อหลาน',newColor:'สีประจำตัว',addLhan:'เพิ่มหลาน',addLhanHint:'หลานใหม่จะใช้วงกลมสีกับตัวอักษรแรกของชื่อไปก่อน ถ้าจะใส่รูป ให้นำไฟล์ PNG ไปไว้ในโฟลเดอร์ img แล้วตั้งชื่อเป็น p ตามด้วยเลขรหัส เช่น p36.png (เลขรหัสดูได้ใน Sheet แท็บ roster)',manage:'จัดการรายการที่บันทึกไว้',edit:'แก้ไข',del:'ลบ',delLhan:'ลบหลานตัวนี้',needName:'ใส่ชื่อหลานก่อน',dupName:'มีชื่อนี้อยู่แล้ว',editInfo:'แก้ข้อมูล',noManage:'ยังไม่มีรายการ',confirmShort:'ยืนยันลบ?',csvTag:'จากไฟล์ CSV',loginTitle:'เข้าสู่โหมดแอดมิน',cancel:'ยกเลิก',failedBg:'บันทึกไม่สำเร็จ ข้อมูลถูกย้อนกลับแล้ว ลองใหม่อีกครั้ง',search:'ค้นหาชื่อหลาน…',noMatch:'ไม่พบหลานที่ค้นหา',saving:'กำลังบันทึก…',checking:'กำลังตรวจสอบรหัส…',removing:'กำลังลบ…',adminKey:'รหัสแอดมิน',unlock:'เข้าสู่ระบบ',wrongKey:'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้',failed:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',needPick:'เลือกหลานอย่างน้อย 1 ตัวก่อน',confirmDel:'ลบอีกครั้งเพื่อยืนยัน',deleted:'ลบแล้ว',
 solo:'มาคนเดียว',withTxt:'มากับ',noVisit:'ยังไม่เคยบันทึกการมา',lastVisit:'ล่าสุด '};
 var EN={langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
 logTitle:'Log a café visit',logHint:'Pick a date, then tap every lhan who came that day below.',date:'Date',save:'Save',clear:'Clear picks',
@@ -18,7 +18,7 @@ hist:'Café visit history',saveInfo:'Save info',admin:'Admin mode',adminOff:'Exi
 slow:"Can't reach the database yet. What you see may be out of date.",nodb:'Sign in to Claude to see the data on this page.',noData:'No café visits logged yet',
 noRecent:'Nothing yet',dayHint:'Tap a day with colored dots to see which lhans came.',came:'Lhans who came',prev:'Previous month',next:'Next month',close:'Close',
 remove:'Remove this entry',tapView:'Tap a lhan to see their profile and stats',tapPick:'Admin mode: tap to pick who came that day',
-saved:'Saved',cancelEdit:'Cancel edit',editing:'Editing the visit on ',saveEdit:'Save changes',addLhanTitle:'Add a new lhan',newName:'Name',newColor:'Color',addLhan:'Add lhan',addLhanHint:'A new lhan shows a colored circle with the first letter until you add a picture. Put a PNG in the img folder named p plus the id, such as p36.png (the id is in the roster tab of the Sheet).',manage:'Manage saved visits',edit:'Edit',del:'Delete',delLhan:'Delete this lhan',needName:'Enter a name first',dupName:'That name already exists',editInfo:'Edit info',noManage:'Nothing yet',confirmShort:'Confirm delete?',csvTag:'From CSV file',loginTitle:'Admin sign-in',cancel:'Cancel',search:'Search lhan name…',noMatch:'No lhan found',saving:'Saving…',checking:'Checking passcode…',removing:'Removing…',adminKey:'Admin passcode',unlock:'Sign in',wrongKey:'Wrong passcode, or could not connect',failed:"Couldn't save. Please try again.",needPick:'Pick at least one lhan first',confirmDel:'Tap again to confirm',deleted:'Removed',
+saved:'Saved',cancelEdit:'Cancel edit',editing:'Editing the visit on ',saveEdit:'Save changes',addLhanTitle:'Add a new lhan',newName:'Name',newColor:'Color',addLhan:'Add lhan',addLhanHint:'A new lhan shows a colored circle with the first letter until you add a picture. Put a PNG in the img folder named p plus the id, such as p36.png (the id is in the roster tab of the Sheet).',manage:'Manage saved visits',edit:'Edit',del:'Delete',delLhan:'Delete this lhan',needName:'Enter a name first',dupName:'That name already exists',editInfo:'Edit info',noManage:'Nothing yet',confirmShort:'Confirm delete?',csvTag:'From CSV file',loginTitle:'Admin sign-in',cancel:'Cancel',failedBg:'Could not save. The change was rolled back. Please try again.',search:'Search lhan name…',noMatch:'No lhan found',saving:'Saving…',checking:'Checking passcode…',removing:'Removing…',adminKey:'Admin passcode',unlock:'Sign in',wrongKey:'Wrong passcode, or could not connect',failed:"Couldn't save. Please try again.",needPick:'Pick at least one lhan first',confirmDel:'Tap again to confirm',deleted:'Removed',
 solo:'Came solo',withTxt:'With',noVisit:'No visits logged yet',lastVisit:'Last visit: '};
 var MSTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MSEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MLTH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],MLEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -149,12 +149,12 @@ function closeProfile(){S.profile=0;$('overlay').hidden=true}
 function guard(){if(!db||!S.owner){toast(T().failed);return false}return true}
 async function saveVisit(){var t=T();if(!guard())return;if(!S.picked.length){toast(t.needPick);return}if(!S.date)return;
 var btn=$('saveBtn');btn.disabled=true;
-try{await busy(t.saving,async function(){await db.collection('visits').add({date:S.date,ids:S.picked.slice(),at:Date.now()});
-if(S.editId){var old=S.editId;S.editId='';await db.doc('visits/'+old).delete()}});
+try{await db.collection('visits').add({date:S.date,ids:S.picked.slice(),at:Date.now()});
+if(S.editId){var old=S.editId;S.editId='';await db.doc('visits/'+old).delete()};
 var p=S.date.split('-');S.calY=+p[0];S.calM=+p[1]-1;S.picked=[];toast(t.saved);renderAll()}catch(e){toast(t.failed)}
 renderPicked();renderEditNote()}
 async function delVisit(id){if(!guard())return;
-try{await busy(T().removing,function(){return db.doc('visits/'+id).delete()});if(S.editId===id){S.editId='';S.picked=[];renderGrid();renderPicked()}toast(T().deleted)}catch(e){toast(T().failed)}}
+try{await db.doc('visits/'+id).delete();if(S.editId===id){S.editId='';S.picked=[];renderGrid();renderPicked()}toast(T().deleted)}catch(e){toast(T().failed)}}
 var armT;function armDel(key,fn){if(S.delArm===key){clearTimeout(armT);S.delArm='';fn();refreshArm();return}
 S.delArm=key;toast(T().confirmDel);clearTimeout(armT);armT=setTimeout(function(){S.delArm='';refreshArm()},4000);refreshArm()}
 function refreshArm(){renderManage();renderRecent();updateFDel()}
@@ -174,14 +174,14 @@ box.appendChild(h('div',{class:'mrow'},kids))})}
 async function addLhan(){if(!guard())return;var t=T(),name=$('newName').value.trim().slice(0,40);if(!name){toast(t.needName);return}
 if(NIDX[norm(name)]){toast(t.dupName);return}
 var id=Math.max(BUILTIN_N,IDS[IDS.length-1]||0)+1,btn=$('addLhanBtn');btn.disabled=true;
-try{await busy(t.saving,function(){return db.collection('roster').add({id:id,name:name,color:$('newColor').value})});$('newName').value='';toast(t.saved)}catch(e){toast(t.failed)}btn.disabled=false}
+try{await db.collection('roster').add({id:id,name:name,color:$('newColor').value});$('newName').value='';toast(t.saved)}catch(e){toast(t.failed)}btn.disabled=false}
 function delLhan(){var id=S.profile,r=R[id];if(!r||r.builtin||r.csv||!guard())return;
-armDel('l'+id,async function(){try{await busy(T().removing,function(){return db.doc('roster/'+id).delete()});toast(T().deleted);closeProfile()}catch(e){toast(T().failed)}})}
+armDel('l'+id,async function(){try{await db.doc('roster/'+id).delete();toast(T().deleted);closeProfile()}catch(e){toast(T().failed)}})}
 async function saveInfo(){if(!guard()||!S.profile)return;var b=$('fSave');b.disabled=true;
-try{var pid=S.profile,pv={birthday:$('fBirth').value.trim(),guardian:$('fGuard').value.trim()};await busy(T().saving,function(){return db.doc('lhans/'+pid).set(pv)});toast(T().saved)}catch(e){toast(T().failed)}b.disabled=false}
+try{var pid=S.profile,pv={birthday:$('fBirth').value.trim(),guardian:$('fGuard').value.trim()};await db.doc('lhans/'+pid).set(pv);toast(T().saved)}catch(e){toast(T().failed)}b.disabled=false}
 
 $('langBtn').addEventListener('click',function(){S.lang=S.lang==='th'?'en':'th';try{localStorage.setItem('lgc-lang',S.lang)}catch(e){}renderAll()});
-$('adminBtn').addEventListener('click',function(){if(!S.owner&&S.canTry){openLogin();return}S.pick=!S.pick;S.picked=[];S.editId='';renderAll();if(S.profile)renderModal(true)});
+$('adminBtn').addEventListener('click',function(){if(!S.owner&&S.canTry){openLogin();return}if(S.pick&&S.owner&&window.LGC_API_URL&&!window.claude){adminKey='';S.owner=false;S.pick=false;S.picked=[];S.editId='';S.canTry=location.hash==='#admin';try{localStorage.removeItem('lgc-key')}catch(e){}renderAll();return}S.pick=!S.pick;S.picked=[];S.editId='';renderAll();if(S.profile)renderModal(true)});
 $('visitDate').value=S.date;$('visitDate').addEventListener('change',function(e){S.date=e.target.value});
 $('saveBtn').addEventListener('click',saveVisit);
 $('clearBtn').addEventListener('click',function(){S.picked=[];renderGrid();renderPicked()});
@@ -216,18 +216,24 @@ function notify(col){(subs[col]||[]).forEach(function(f){f(snap(col))})}
 return {collection:function(col){return {add:async function(x){var all=load();all[col]=all[col]||{};all[col][(col==='roster'&&x.id)?String(x.id):'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)]=x;save(all);notify(col)},
 onSnapshot:function(next){(subs[col]=subs[col]||[]).push(next);setTimeout(function(){next(snap(col))},0);return function(){}}}},
 doc:function(path){var p=path.split('/');return {delete:async function(){var all=load();if(all[p[0]])delete all[p[0]][p[1]];save(all);notify(p[0])},set:async function(x){var all=load();all[p[0]]=all[p[0]]||{};all[p[0]][p[1]]=x;save(all);notify(p[0])}}}}}
-function sheetDb(url){var cache={visits:[],lhans:[],roster:[]},subs={visits:[],lhans:[],roster:[]},timer=null,okOnce=false,sig='',CK='lgc-cache';
+function sheetDb(url){var cache={visits:[],lhans:[],roster:[]},subs={visits:[],lhans:[],roster:[]},timer=null,okOnce=false,sig='',CK='lgc-cache',inflight=0,chain=Promise.resolve(),self={};
 try{var cd=JSON.parse(localStorage.getItem(CK));if(cd&&cd.visits){cache.visits=cd.visits;cache.lhans=cd.lhans||[];cache.roster=cd.roster||[];okOnce=true;sig=JSON.stringify(cd)}}catch(e){}
 function apply(d){var s=JSON.stringify({visits:d.visits||[],lhans:d.lhans||[],roster:d.roster||[]});okOnce=true;if(s===sig)return;sig=s;cache.visits=d.visits||[];cache.lhans=d.lhans||[];cache.roster=d.roster||[];try{localStorage.setItem(CK,s)}catch(e){}notify()}
 function snapOf(col){return {docs:cache[col].map(function(x){return {id:String(x.id),exists:true,data:function(){return x}}}),metadata:{fromCache:false}}}
 function notify(){['visits','lhans','roster'].forEach(function(c){subs[c].forEach(function(f){f.next(snapOf(c))})})}
-async function refresh(){try{var r=await fetch(url+(url.indexOf('?')<0?'?':'&')+'t='+Date.now());var d=await r.json();apply(d)}catch(e){if(!okOnce)['visits','lhans','roster'].forEach(function(c){subs[c].forEach(function(f){f.error&&f.error(e)})})}}
+async function refresh(){if(inflight)return;try{var r=await fetch(url+(url.indexOf('?')<0?'?':'&')+'t='+Date.now());var d=await r.json();apply(d)}catch(e){if(!okOnce)['visits','lhans','roster'].forEach(function(c){subs[c].forEach(function(f){f.error&&f.error(e)})})}}
 function poll(){if(timer)return;refresh();timer=setInterval(function(){if(!document.hidden)refresh()},30000)}
-async function post(body){var r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:adminKey},body))});var d=await r.json();if(!d.ok)throw new Error(d.error||'failed');if(d.data)apply(d.data);else await refresh();return d}
-return {check:async function(){try{var d=await post({action:'check'});return !!d.ok}catch(e){return false}},
-collection:function(col){return {add:function(x){return col==='roster'?post({action:'addLhan',name:x.name,color:x.color}):post({action:'add',date:x.date,ids:x.ids})},
+function snapshot(){return JSON.parse(JSON.stringify({visits:cache.visits,lhans:cache.lhans,roster:cache.roster}))}
+async function send(body){var r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:adminKey},body))});var d=await r.json();if(!d.ok)throw new Error(d.error||'failed');return d}
+async function post(body){var d=await send(body);if(d.data)apply(d.data);else await refresh();return d}
+// optimistic write: change the local copy now, send in the background, one at a time
+function write(mutate,body){var d=snapshot();mutate(d);apply(d);inflight++;
+chain=chain.then(function(){return send(body)}).then(function(r){inflight--;if(!inflight){if(r.data)apply(r.data);else refresh()}}).catch(function(){inflight--;if(!inflight)refresh();if(self.onError)self.onError()});return Promise.resolve()}
+function nextRosterId(d){var m=BUILTIN_N;d.roster.forEach(function(r){m=Math.max(m,+r.id||0)});return m+1}
+Object.assign(self,{check:async function(){try{var d=await send({action:'check'});return !!d.ok}catch(e){return false}},
+collection:function(col){return {add:function(x){return col==='roster'?write(function(d){d.roster.push({id:nextRosterId(d),name:x.name,color:x.color})},{action:'addLhan',name:x.name,color:x.color}):write(function(d){d.visits.push({id:'tmp'+Date.now(),date:x.date,ids:x.ids.slice(),at:Date.now()})},{action:'add',date:x.date,ids:x.ids})},
 onSnapshot:function(next,error){subs[col].push({next:next,error:error});if(okOnce)setTimeout(function(){next(snapOf(col))},0);poll();return function(){}}}},
-doc:function(path){var p=path.split('/');return {delete:function(){return p[0]==='roster'?post({action:'deleteLhan',id:+p[1]}):post({action:'delete',id:p[1]})},set:function(x){return post({action:'setInfo',id:+p[1],birthday:x.birthday,guardian:x.guardian})}}}}}
+doc:function(path){var p=path.split('/');return {delete:function(){return p[0]==='roster'?write(function(d){d.roster=d.roster.filter(function(r){return String(r.id)!==p[1]})},{action:'deleteLhan',id:+p[1]}):write(function(d){d.visits=d.visits.filter(function(v){return String(v.id)!==p[1]})},{action:'delete',id:p[1]})},set:function(x){return write(function(d){d.lhans=d.lhans.filter(function(l){return String(l.id)!==p[1]}).concat({id:+p[1],birthday:x.birthday,guardian:x.guardian})},{action:'setInfo',id:+p[1],birthday:x.birthday,guardian:x.guardian})}}}});return self}
 function subscribe(){
 db.collection('visits').onSnapshot(function(snap){S.apiVisits=snap.docs.map(validVisit).filter(Boolean);mergeData();if(!snap.metadata.fromCache){S.loaded=true;S.slow=false;clearTimeout(slowT)}
 renderStatus();renderTop();renderCal();renderRecent();renderGrid();renderManage();renderEditNote();if(S.profile)renderModal(false)},function(){S.slow=true;renderStatus()});
@@ -237,7 +243,7 @@ S.dbInfo=m;mergeData();if(S.profile)renderModal(false)},function(){})}
 async function start(){
 if(!window.claude||!window.claude.use){
 await loadCsvData();renderAll();
-if(window.LGC_API_URL){db=api=sheetDb(window.LGC_API_URL);S.dbOk=true;
+if(window.LGC_API_URL){db=api=sheetDb(window.LGC_API_URL);api.onError=function(){toast(T().failedBg)};S.dbOk=true;
 var kept='';try{kept=localStorage.getItem('lgc-key')||''}catch(e){}
 S.canTry=!!kept||location.hash==='#admin';renderStatus();renderAdminUi();subscribe();
 if(kept){adminKey=kept;S.owner=true;S.pick=false;renderAdminUi();renderAll();api.check().then(function(ok){if(!ok){adminKey='';S.owner=false;S.pick=false;try{localStorage.removeItem('lgc-key')}catch(e){}renderAll()}}).catch(function(){})}
