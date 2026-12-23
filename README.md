@@ -23,7 +23,7 @@
 
 ```csv
 date,lhans
-2026-12-20,King Man; toMaFox
+2026-12-20,King Man; ToMaFox
 2026-12-13,"Babii; Jaidee; Lume"
 ```
 
