@@ -173,3 +173,9 @@ h2{margin:0;font-size:22px;font-weight:700;font-family:'Fredoka','Anuphan',sans-
 .wdbars{height:92px}
 .wdbars .bar{max-width:30px}
 @media(max-width:600px){#modal{padding:16px 16px 0}#modal .mhead img{width:60px;height:60px}#modal .mhead h2{font-size:21px}}
+
+html,body{overscroll-behavior-y:contain}
+.ptr{position:fixed;left:50%;top:0;z-index:70;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(90,150,220,.3);display:flex;align-items:center;justify-content:center;transform:translateY(-60px);opacity:0;pointer-events:none}
+.ptr .spin{animation:none;border-top-color:#1f6fe5}
+.ptr.go .spin{animation:sp .8s linear infinite}
+.ptr.anim{transition:transform .2s,opacity .2s}
