@@ -307,7 +307,7 @@ document.addEventListener('touchstart',function(e){on=false;if(busyR||openAny()|
 document.addEventListener('touchmove',function(e){if(!on)return;var d=(e.touches[0].clientY-y0)*0.5;if(d<=0){setP(0);return}if((window.scrollY||0)>0){on=false;reset();return}setP(d)},{passive:true});
 document.addEventListener('touchend',async function(){if(!on)return;on=false;if(pull<TH){reset();return}
 busyR=true;el.classList.add('anim','go');el.style.transform='translateY(14px)';el.style.opacity='1';
-try{await loadCsvData();if(api&&api.refresh)await api.refresh();renderAll();toast(T().refreshed)}catch(e){toast(T().refreshFail)}
+try{await loadCsvData();if(api&&api.refresh)await api.refresh();renderAll()}catch(e){toast(T().refreshFail)}
 busyR=false;pull=0;reset()},{passive:true});
 document.addEventListener('touchcancel',function(){if(on){on=false;reset()}},{passive:true})})();
 $('topUnborn').addEventListener('click',function(){S.showUnborn=!S.showUnborn;renderTop()});
