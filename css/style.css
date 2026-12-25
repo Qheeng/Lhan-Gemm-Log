@@ -439,3 +439,10 @@ header{position:sticky;top:8px;z-index:25;padding:8px 12px;border-radius:26px;ba
 .toolbar{top:84px}
 @media(max-width:600px){header{top:6px;padding:6px 8px;border-radius:24px}.toolbar{top:70px}}
 html[data-theme="dark"] header{background:rgba(20,42,79,.86);box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.35)}
+
+/* previous / next lhan, on the sides of the picture */
+#modal .cart{position:relative}
+.navarr{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.92);color:#12305c;font-size:24px;line-height:1;padding:0 0 3px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(90,150,220,.3);z-index:2}
+.navarr.l{left:8px}.navarr.r{right:8px}
+html[data-theme="dark"] .navarr{background:rgba(36,59,97,.94);border-color:#2f4a76;color:#e8f1ff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.navarr[hidden]{display:none}
