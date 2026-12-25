@@ -187,24 +187,6 @@ html,body{overscroll-behavior-y:contain}
 #top.scroll .rank{scroll-snap-align:start}
 #top.scroll.more{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 
-/* ticket profile (design C) */
-#modal{--cut:184px;padding:0;gap:0;max-width:420px;border-radius:26px;-webkit-mask:radial-gradient(circle 14px at 0 var(--cut),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% var(--cut),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 var(--cut),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% var(--cut),#0000 97%,#000) right/51% 100% no-repeat}
-#modal .tktop{flex:none;height:var(--cut);background:linear-gradient(135deg,#6ec1ff,#a9a4ff);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;position:relative;padding:12px 56px}
-#modal .tktop .kick{font-size:11px;letter-spacing:.22em;font-weight:700;opacity:.92}
-#modal .tktop h2{font-family:'Fredoka','Anuphan',sans-serif;font-size:28px;line-height:1.1;letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}
-#modal .tktop #mImg{flex:none}
-#modal .tktop #mImg img,#modal .tktop #mImg span{border:4px solid #fff;box-sizing:content-box}
-#modal .tktop .round{position:absolute;top:12px;right:12px;background:#ffffffee;border-color:#fff}
-#modal .perf{flex:none;border-top:3px dashed #cfe0f5;margin:0 16px}
-#modal .mbody{padding:14px 22px 22px;gap:14px}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
-.rows small{display:block;font-size:11px;letter-spacing:.1em;color:#7f93b3;font-weight:700}
-.rows b{font-size:15px;line-height:1.4;overflow-wrap:anywhere}.rows .w{grid-column:1/3}
-.stub{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:#f4f9ff;border-radius:14px}
-.stub small{font-size:10px;letter-spacing:.16em;color:#7f93b3;font-weight:700}
-.stub .no{font-family:'Fredoka','Anuphan',sans-serif;font-size:17px;line-height:1.3}
-.stub .bc{flex:none;height:34px;width:88px;background:repeating-linear-gradient(90deg,#12305c 0 2px,transparent 2px 5px,#12305c 5px 6px,transparent 6px 9px,#12305c 9px 12px,transparent 12px 14px)}
-@media(max-width:600px){#modal{--cut:168px}#modal .tktop h2{font-size:24px}#modal .mbody{padding:12px 18px 20px}}
 
 .stub .sl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .stub .sharebtn{min-height:40px;padding:0 16px;font-size:14px;margin-top:6px;border:2px solid #cfe0f5;box-shadow:none}
@@ -213,3 +195,32 @@ html,body{overscroll-behavior-y:contain}
 
 .stub .shr{display:flex;gap:6px;flex-wrap:wrap}
 .stub .shr .sharebtn:first-child{background:#1f6fe5;border-color:#1f6fe5;color:#fff}
+
+/* collectible-card profile (matches the shared picture) */
+#modal{padding:10px;gap:0;max-width:440px;border-radius:34px;overflow:hidden;-webkit-mask:none;mask:none;background:linear-gradient(135deg,#ffe27a,#8fd0ff);max-height:min(760px,calc(100dvh - 24px))}
+#modal .cardin{flex:1;min-height:0;display:flex;flex-direction:column;background:#fffaf0;border-radius:26px;overflow:hidden}
+#modal .ctop{flex:none;display:flex;align-items:center;gap:10px;padding:16px 14px 8px 22px}
+#modal .ct{flex:1;min-width:0}
+#modal .ct h2{font-family:'Fredoka','Anuphan',sans-serif;font-size:28px;line-height:1.1;color:#12305c;overflow-wrap:anywhere}
+#modal .csub{font-size:11px;letter-spacing:.2em;font-weight:700;color:#5b7298;margin-top:4px}
+#modal .rk{flex:none;width:56px;height:56px;border-radius:50%;background:var(--lc,#e0607a);color:#fff;font-family:'Fredoka','Anuphan',sans-serif;font-size:22px;display:grid;place-items:center}
+#modal .mbody{padding:6px 18px 20px;gap:12px}
+#modal .cart{flex:none;height:178px;border-radius:20px;display:grid;place-items:center;border:2px solid rgba(18,48,92,.12)}
+#modal .cart img,#modal .cart span{border:5px solid #fff;box-sizing:content-box}
+#modal .rows{display:flex;flex-direction:column;gap:10px}
+#modal .dl{display:flex;align-items:baseline;gap:8px}
+#modal .dl small{font-size:14px;letter-spacing:0;color:#5b7298;font-weight:700;flex:none}
+#modal .dl i{flex:1;min-width:12px;border-bottom:3px dotted rgba(18,48,92,.22);transform:translateY(-4px)}
+#modal .dl b{font-size:16px;text-align:right;overflow-wrap:anywhere;color:#12305c}
+#modal .dl2 small{display:block;font-size:14px;letter-spacing:0;color:#5b7298;font-weight:700}
+#modal .dl2 b{display:block;font-size:16px;line-height:1.45;margin-top:2px;color:#12305c}
+#modal .stub{background:#eef5ff;border-radius:20px;padding:12px 14px 12px 18px}
+#modal .stub .no{font-size:32px;line-height:1.15}
+#modal .stub .qr{width:88px;height:88px}
+#modal .shr{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+#modal .shr .sharebtn{margin:0;width:100%;justify-content:center}
+@media(max-width:600px){#modal{padding:8px}#modal .ct h2{font-size:25px}#modal .cart{height:156px}}
+#modal .stub{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#modal .stub small{font-size:10px;letter-spacing:.16em;color:#7f93b3;font-weight:700}
+#modal .stub .no{font-family:'Fredoka','Anuphan',sans-serif;color:#12305c}
+#modal .shr .sharebtn:first-child{background:#1f6fe5;border-color:#1f6fe5;color:#fff}

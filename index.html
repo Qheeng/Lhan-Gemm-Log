@@ -114,16 +114,17 @@
 
 <div class="overlay" id="overlay" hidden>
 <div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1">
-<div class="tktop">
-<button type="button" class="round" id="mClose">×</button>
-<div class="kick">LHAN GEMM CAFÉ · ADMIT ONE</div>
-<div id="mImg"></div>
-<h2 id="mName"></h2>
+<div class="cardin">
+<div class="ctop">
+<div class="ct"><h2 id="mName"></h2><div class="csub">GMMTV · LHAN GEM</div></div>
+<div class="rk" id="mRank" hidden></div>
+<button type="button" class="round" id="mClose" aria-label="close">×</button>
 </div>
-<div class="perf"></div>
 <div class="mbody" id="mBody">
+<div class="cart" id="mArt"><div id="mImg"></div></div>
 <div class="rows" id="mInfo"></div>
-<div class="stub"><div class="sl"><small>VISITS</small><div class="no" id="mLine"></div><div class="shr"><button type="button" class="pill sharebtn" id="shareBtn" data-i="share"></button><button type="button" class="pill sharebtn" id="copyBtn" data-i="copyLink"></button></div></div><div class="qr" id="mQr" role="img" aria-label="QR code"></div></div>
+<div class="stub"><div class="sl"><small>VISITS</small><div class="no" id="mLine"></div></div><div class="qr" id="mQr" role="img" aria-label="QR code"></div></div>
+<div class="shr"><button type="button" class="pill sharebtn" id="dlBtn" data-i="download"></button><button type="button" class="pill sharebtn" id="shareBtn" data-i="share"></button><button type="button" class="pill sharebtn" id="copyBtn" data-i="copyLink"></button></div>
 <div id="mEdit" hidden style="display:flex;flex-direction:column;gap:10px">
 <div class="field"><label for="fBirth"><small data-i="birthday"></small></label><input id="fBirth" type="text" maxlength="60"></div>
 <div class="field"><label for="fGuard"><small data-i="guardian"></small></label><input id="fGuard" type="text" maxlength="80"></div>
@@ -137,6 +138,7 @@
 <div style="font-weight:700;font-size:16px" data-i="hist"></div>
 <div class="muted" id="mLast" style="font-size:14px"></div>
 <div class="tl" id="mTl"></div>
+</div>
 </div>
 </div>
 </div>
