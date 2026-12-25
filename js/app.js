@@ -2,7 +2,7 @@
 'use strict';
 var NAMES=['King Man','Babii','Polcasan','Mr. SaturnWorld','PaoDy','PermPoon','ToMaFox','Jaidee','Avocean','Yuzu Mumu','Look KhunNoo','Samruay','Nong Nooong','Domiia','Wesley','Jummo','Guinzly','Momo','Ceri','Rexxa','PonPon','Ting Ting','MuvMuv','Lunar','Any','Vimmy','Jewel','Metaa','NilkNhake','Smyle','Neona','Renjin','Lykyou','Flarey','Lume'];
 var COL=['#df3e44','#4aa83a','#1368a9','#825b32','#e8567c','#2fa9a4','#f2622e','#d9a800','#8862af','#e1490a','#e56a9e','#4a9fd0','#6597cc','#373739','#d54c56','#c9b400','#633693','#8073c2','#d9b000','#c98548','#542e1b','#473425','#6aa84f','#43becd','#f27241','#c09f90','#e0607a','#5aa86a','#3d7abb','#4aa0dc','#e0508f','#835f3f','#2aa9e0','#ad322d','#716b75'];
-var TH={langBtn:'EN',title:'สมุดบันทึกคาเฟ่หลานเจม',sub:'นับทุกครั้งที่หลานๆ มาคาเฟ่ ใครมาบ่อยที่สุด วันไหนมีใครมาบ้าง ดูได้ในที่เดียว',
+var TH={bdBtn:'🎂 วันเกิด',bdTitle:'วันเกิดหลาน',bdSoon:'ใกล้ถึง',bdArrL:'เลื่อนไปทางซ้าย',bdArrR:'เลื่อนไปทางขวา',bdNext:'วันเกิดถัดไปอีก',bdUnit:'วัน',bdThen:'ต่อไป',bdYear:'ทั้งปี',bdEmptyMon:'เดือนนี้ไม่มีวันเกิด',bdToday:'วันนี้วันเกิด!',bdTomorrow:'พรุ่งนี้',bdIn:'อีก {n} วัน',bdAge:'ครบ {n} ปี',bdBorn:'เกิด',bdNone:'ยังไม่มีข้อมูลวันเกิด',bdClose:'ปิด',langAria:'เปลี่ยนภาษา (ไทย / English)',themeDark:'เปลี่ยนเป็นโหมดมืด',themeLight:'เปลี่ยนเป็นโหมดสว่าง',langBtn:'EN',title:'สมุดบันทึกคาเฟ่หลานเจม',sub:'นับทุกครั้งที่หลานๆ มาคาเฟ่ ใครมาบ่อยที่สุด วันไหนมีใครมาบ้าง ดูได้ในที่เดียว',
 logTitle:'บันทึกการมาคาเฟ่',logHint:'เลือกวันที่ แล้วแตะหลานที่มาในวันนั้นด้านล่าง เลือกได้หลายคน',date:'วันที่',save:'บันทึก',clear:'ล้างที่เลือก',
 top:'อันดับหลานที่มาบ่อยที่สุด',recent:'การมาล่าสุด',all:'หลานๆ ทั้ง 35 คน',birthday:'วันเกิด',debut:'วันคลอด',firstJob:'งานแรก',guardian:'ผู้ปกครอง',unset:'ยังไม่ระบุ',
 hist:'ประวัติการมาคาเฟ่',saveInfo:'บันทึกข้อมูล',admin:'โหมดแอดมิน',adminOff:'ออกจากโหมดแอดมิน',loading:'กำลังโหลดข้อมูล…',
@@ -11,7 +11,7 @@ noRecent:'ยังไม่มีรายการ',dayHint:'แตะวั�
 remove:'ลบรายการนี้',tapView:'แตะหลานแต่ละคนเพื่อดูโปรไฟล์และสถิติ',tapPick:'โหมดแอดมิน: แตะเพื่อเลือกหลานที่มาในวันนั้น',
 saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการแก้ไข',editing:'กำลังแก้ไขรายการวันที่ ',saveEdit:'บันทึกการแก้ไข',addLhanTitle:'เพิ่มหลานใหม่',newName:'ชื่อหลาน',newColor:'สีประจำตัว',addLhan:'เพิ่มหลาน',addLhanHint:'หลานใหม่จะใช้วงกลมสีกับตัวอักษรแรกของชื่อไปก่อน ถ้าจะใส่รูป ให้นำไฟล์ PNG ไปไว้ในโฟลเดอร์ img แล้วตั้งชื่อเป็น p ตามด้วยเลขรหัส เช่น p36.png (เลขรหัสดูได้ใน Sheet แท็บ roster)',manage:'จัดการรายการที่บันทึกไว้',edit:'แก้ไข',del:'ลบ',delLhan:'ลบหลานคนนี้',needName:'ใส่ชื่อหลานก่อน',dupName:'มีชื่อนี้อยู่แล้ว',editInfo:'แก้ข้อมูล',noManage:'ยังไม่มีรายการ',confirmShort:'ยืนยันลบ?',csvTag:'จากไฟล์ CSV',loginTitle:'เข้าสู่โหมดแอดมิน',cancel:'ยกเลิก',share:'แชร์',download:'ดาวน์โหลดรูป',copyLink:'คัดลอกลิงก์',copied:'คัดลอกลิงก์แล้ว',making:'กำลังสร้างรูป…',imgSaved:'บันทึกรูปแล้ว',imgFail:'สร้างรูปไม่สำเร็จ',topAll:'ดูทั้งหมด',showUnborn:'แสดงหลานที่ยังไม่คลอด',hideUnborn:'ซ่อนหลานที่ยังไม่คลอด',topLess:'ย่อลง',refreshed:'อัปเดตข้อมูลแล้ว',refreshFail:'อัปเดตไม่สำเร็จ',wdTitle:'วันที่มาบ่อย',noConn:'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง',adminMore:'เพิ่มหลานใหม่ / จัดการรายการที่บันทึกไว้',failedBg:'บันทึกไม่สำเร็จ ข้อมูลถูกย้อนกลับแล้ว ลองใหม่อีกครั้ง',search:'ค้นหาชื่อหลาน…',noMatch:'ไม่พบหลานที่ค้นหา',saving:'กำลังบันทึก…',checking:'กำลังตรวจสอบรหัส…',removing:'กำลังลบ…',adminKey:'รหัสแอดมิน',unlock:'เข้าสู่ระบบ',wrongKey:'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้',failed:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',needPick:'เลือกหลานอย่างน้อย 1 คนก่อน',confirmDel:'ลบอีกครั้งเพื่อยืนยัน',deleted:'ลบแล้ว',
 solo:'มาคนเดียว',withTxt:'มากับ',noVisit:'ยังไม่เคยบันทึกการมา',lastVisit:'ล่าสุด '};
-var EN={langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
+var EN={bdBtn:'🎂 Birthdays',bdTitle:'Lhan birthdays',bdSoon:'Coming up',bdArrL:'Scroll left',bdArrR:'Scroll right',bdNext:'Next birthday in',bdUnit:'days',bdThen:'Coming up',bdYear:'All year',bdEmptyMon:'No birthdays this month',bdToday:'Birthday today!',bdTomorrow:'Tomorrow',bdIn:'In {n} days',bdAge:'Turns {n}',bdBorn:'Born',bdNone:'No birthdays recorded yet',bdClose:'Close',langAria:'Change language (ไทย / English)',themeDark:'Switch to dark mode',themeLight:'Switch to light mode',langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
 logTitle:'Log a café visit',logHint:'Pick a date, then tap every lhan who came that day below.',date:'Date',save:'Save',clear:'Clear picks',
 top:'Most frequent visitors',recent:'Latest visits',all:'All 35 lhans',birthday:'Birthday',debut:'Debut day',firstJob:'First event',guardian:'Guardian',unset:'Not set yet',
 hist:'Café visit history',saveInfo:'Save info',admin:'Admin mode',adminOff:'Exit admin mode',loading:'Loading data…',
@@ -90,9 +90,11 @@ return {count:count,last:last,dayIds:dayIds,order:order,rank:rank,idWd:idWd,tot:
 // text that names the busiest weekday(s) of a counts array
 function topDays(a){var m=Math.max.apply(null,a);if(!m)return null;var d=[];a.forEach(function(n,i){if(n===m)d.push(i)});return {max:m,days:d,sum:a.reduce(function(p,q){return p+q},0)}}
 
+// light / dark: saved choice wins, otherwise follow the device (the head script sets it before first paint)
+function setTheme(m,save){document.documentElement.setAttribute('data-theme',m);if(save){try{localStorage.setItem('lgc-theme',m)}catch(e){}}var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',m==='dark'?'#0d1830':'#d5ecff');applyText()}
 function applyText(){var t=T();document.documentElement.lang=S.lang;
 document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t[e.getAttribute('data-i')]});
-$('langBtn').textContent=t.langBtn;document.querySelectorAll('[data-ph]').forEach(function(e){e.placeholder=t[e.getAttribute('data-ph')]});$('adminBtn').textContent=S.pick?t.adminOff:t.admin;
+$('langBtn').setAttribute('data-lang',S.lang);$('bdBtn').textContent=t.bdBtn;$('langBtn').setAttribute('aria-label',t.langAria);var dk=document.documentElement.getAttribute('data-theme')==='dark';$('themeBtn').setAttribute('aria-label',dk?t.themeLight:t.themeDark);$('themeBtn').title=dk?t.themeLight:t.themeDark;document.querySelectorAll('[data-ph]').forEach(function(e){e.placeholder=t[e.getAttribute('data-ph')]});$('adminBtn').textContent=S.pick?t.adminOff:t.admin;
 $('adminBtn').classList.toggle('on',S.pick);
 $('prevM').setAttribute('aria-label',t.prev);$('nextM').setAttribute('aria-label',t.next);$('mClose').setAttribute('aria-label',t.close);
 $('allTitle').textContent=S.lang==='th'?'หลานๆ ทั้ง '+IDS.length+' คน':'All '+IDS.length+' lhans';
@@ -163,7 +165,7 @@ while(g.children.length>IDS.length)g.removeChild(g.lastChild);applySearch()}
 var gridH=0;function applySearch(){var raw=$('search').value.trim(),q=norm(raw),n=0;document.querySelectorAll('#grid .lhw').forEach(function(w){var id=+w.getAttribute('data-id'),show=!raw||(!!q&&norm(nm(id)).indexOf(q)>=0)||String(id)===raw;w.hidden=!show;if(show)n++});if(!raw){$('grid').style.minHeight='';gridH=$('grid').offsetHeight}else $('grid').style.minHeight=gridH+'px';$('noMatch').hidden=n>0;$('searchCount').textContent=raw?(S.lang==='th'?'พบ '+n+' คน':n+' found'):''}
 function renderPicked(){var n=S.picked.length;var ch=$('chosen');ch.textContent='';ch.hidden=!(S.owner&&S.pick&&n);S.picked.forEach(function(id,i){ch.appendChild(h('button',{type:'button','aria-label':nm(id),onclick:function(){S.picked.splice(S.picked.indexOf(id),1);var b=document.querySelector('#grid .lhw[data-id="'+id+'"] .lh');if(b){b.classList.remove('sel');b.setAttribute('aria-pressed','false')}renderPicked()}},[h('b',{text:String(i+1)}),im(id,28),h('span',{text:nm(id)+' ×'})]))});$('pickedLabel').textContent=S.lang==='th'?'เลือกแล้ว '+n+' คน':n+' selected';$('saveBtn').disabled=!n;$('saveBtn').textContent=S.editId?T().saveEdit:T().save}
 function renderAdminUi(){$('adminBtn').hidden=!(S.owner||S.canTry);$('adminPanel').hidden=!(S.owner&&S.pick);$('pickRow').hidden=!(S.owner&&S.pick);renderPicked();renderEditNote();renderManage()}
-function renderAll(){applyText();renderStatus();renderTop();renderCal();renderRecent();renderGrid();renderAdminUi();if(S.profile)renderModal(false)}
+function renderAll(){applyText();if(!$('bdOverlay').hidden)renderBd();renderStatus();renderTop();renderCal();renderRecent();renderGrid();renderAdminUi();if(S.profile)renderModal(false)}
 
 function renderModal(full){var id=S.profile,st=stats(),t=T();if(!id)return;if(!R[id]){closeProfile();return}
 $('mImg').textContent='';$('mImg').appendChild(im(id,118));$('mName').textContent=nm(id);$('modal').style.setProperty('--lc',cl(id));$('modal').style.background='linear-gradient(135deg,#d5ecff,'+cl(id)+' 50%,#8fd0ff)';$('mArt').style.background='linear-gradient(135deg,'+cl(id)+'cc,#ffffffee)';
@@ -187,7 +189,54 @@ function profileUrl(id){return location.href.split('#')[0]+'#lhan='+id}
 function drawQr(id){var box=$('mQr');box.textContent='';if(!window.qrcode)return;try{var q=window.qrcode(0,'L');q.addData(profileUrl(id));q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
 function openProfile(id){S.profile=id;renderModal(true);drawQr(id);$('shareBtn').hidden=!canShareFiles;try{history.replaceState(null,'','#lhan='+id)}catch(e){}$('overlay').hidden=false;$('mBody').scrollTop=0;$('mClose').focus()}
 function closeProfile(){S.profile=0;$('overlay').hidden=true;try{if(/^#lhan=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function openFromHash(){var m=location.hash.match(/^#lhan=(\d+)/);if(m&&R[+m[1]]&&S.profile!==+m[1])openProfile(+m[1])}
+// ---- birthday page: next birthday up top, then the whole year by month ----
+function bdList(){var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),out=[];
+IDS.forEach(function(id){var b=fixDate((S.info[id]||{}).birthday||'');if(!b)return;var y=+b.slice(0,4),m=+b.slice(5,7),d=+b.slice(8,10),nx=new Date(t0.getFullYear(),m-1,d);if(nx<t0)nx=new Date(t0.getFullYear()+1,m-1,d);
+out.push({id:id,y:y,m:m,d:d,days:Math.round((nx-t0)/864e5),age:nx.getFullYear()-y})});
+return out.sort(function(a,b){return a.days-b.days||IDS.indexOf(a.id)-IDS.indexOf(b.id)})}
+function bdDate(it){return S.lang==='th'?it.d+' '+MS()[it.m-1]:MS()[it.m-1]+' '+it.d}
+function bdWhen(it,t){return it.days===0?t.bdToday:it.days===1?t.bdTomorrow:t.bdIn.replace('{n}',it.days)}
+function bdOpen(id){closeBd();openProfile(id)}
+function bdRow(it,t){return h('button',{type:'button',class:'bdrow'+(it.days===0?' now':''),style:'border-left-color:'+cl(it.id),onclick:function(){bdOpen(it.id)}},[im(it.id,44),h('div',{class:'bdmid'},[h('b',{text:nm(it.id)}),h('small',{text:bdDate(it)+' · '+t.bdBorn+' '+it.y+(it.age>0?' · '+t.bdAge.replace('{n}',it.age):'')})]),h('span',{class:'bdwhen'+(it.days<=7?' near':''),text:bdWhen(it,t)})])}
+function renderBd(){var t=T(),box=$('bdBody');box.textContent='';$('bdTitle').textContent=t.bdTitle;$('bdClose').setAttribute('aria-label',t.bdClose);
+$('bdTabSoon').textContent=t.bdSoon;$('bdTabYear').textContent=t.bdYear;var tab=S.bdTab||'soon';$('bdTabSoon').classList.toggle('on',tab==='soon');$('bdTabYear').classList.toggle('on',tab==='year');$('bdTabSoon').setAttribute('aria-selected',String(tab==='soon'));$('bdTabYear').setAttribute('aria-selected',String(tab==='year'));
+var L=bdList();if(!L.length){box.appendChild(h('div',{class:'empty',text:t.bdNone}));return}
+if(tab==='year'){bdYear(box,L,t);return}
+// B: everyone sharing the nearest birthday go in the big card
+var g=L.filter(function(x){return x.days===L[0].days}),rest=L.filter(function(x){return x.days!==L[0].days}),first=g[0];
+var hero=h('div',{class:'bdhero'+(first.days===0?' now':'')},[
+h('div',{class:'bdu',text:first.days===0?t.bdToday:t.bdNext}),
+first.days===0?h('div',{class:'bdbig',text:'🎂'}):h('div',{class:'bdbig'},[h('span',{text:String(first.days)}),h('small',{text:t.bdUnit})]),
+h('div',{class:'bdav'},g.slice(0,4).map(function(it){return h('button',{type:'button','aria-label':nm(it.id),onclick:function(){bdOpen(it.id)}},[im(it.id,64)])})),
+h('div',{class:'bdnm',text:g.map(function(it){return nm(it.id)}).join(' · ')}),
+h('div',{class:'bddt',text:bdDate(first)+(first.age>0?' · '+t.bdAge.replace('{n}',first.age):'')})]);
+box.appendChild(hero);
+if(rest.length){box.appendChild(h('div',{class:'bdsec',text:t.bdThen}));
+var sc=h('div',{class:'bdscroll'},rest.map(function(it){return h('button',{type:'button',class:'bdchip',style:'border-bottom-color:'+cl(it.id),onclick:function(){bdOpen(it.id)}},[im(it.id,48),h('b',{text:nm(it.id)}),h('span',{text:bdDate(it)}),h('div',{class:'bdn'},[h('span',{text:String(it.days)}),h('small',{text:t.bdUnit})])])})),
+pv=h('button',{type:'button',class:'bdarr l','aria-label':t.bdArrL,text:'‹',onclick:function(){sc.scrollBy({left:-240,behavior:'smooth'})}}),nx=h('button',{type:'button',class:'bdarr r','aria-label':t.bdArrR,text:'›',onclick:function(){sc.scrollBy({left:240,behavior:'smooth'})}});
+box.appendChild(h('div',{class:'bdscrollw'},[pv,sc,nx]));bdScroller(sc,pv,nx)}
+}
+// the "coming up" row: arrow buttons at the ends + mouse drag (touch scrolls natively)
+function bdScroller(sc,pv,nx){function u(){pv.hidden=sc.scrollLeft<4;nx.hidden=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4}sc.addEventListener('scroll',u);setTimeout(u,0);
+// mouse wheel over the row scrolls it sideways (until it hits an end, then the page scrolls as usual)
+sc.addEventListener('wheel',function(e){var dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!dx||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var max=sc.scrollWidth-sc.clientWidth;if(max<=0)return;if((dx<0&&sc.scrollLeft<=0)||(dx>0&&sc.scrollLeft>=max-1))return;e.preventDefault();sc.scrollLeft+=dx},{passive:false});
+var down=false,moved=false,sx=0,sl=0;sc.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sc.scrollLeft});
+sc.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;sc.classList.add('drag')}if(moved)sc.scrollLeft=sl-dx});
+function end(){down=false;sc.classList.remove('drag')}sc.addEventListener('pointerup',end);sc.addEventListener('pointerleave',end);
+sc.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
+function bdYear(box,L,t){var cur=new Date().getMonth()+1;if(S.bdMon==null)S.bdMon=cur;
+var grid=h('div',{class:'bdmg'});
+for(var m=1;m<=12;m++){(function(m){var gm=L.filter(function(x){return x.m===m}).sort(function(a,b){return a.d-b.d});
+grid.appendChild(h('button',{type:'button',class:'bdmt'+(m===cur?' cur':'')+(S.bdMon===m?' sel':'')+(gm.length?'':' none'),'aria-pressed':String(S.bdMon===m),onclick:function(){S.bdMon=S.bdMon===m?0:m;renderBd();var p=$('bdPanel');if(p&&S.bdMon)p.scrollIntoView({block:'nearest',behavior:'smooth'})}},[
+h('div',{class:'bdmh'},[h('span',{text:(S.lang==='th'?MLTH:MLEN)[m-1]}),h('i',{text:String(gm.length)})]),
+h('div',{class:'bdma'},gm.slice(0,5).map(function(it){return im(it.id,30)}).concat(gm.length>5?[h('em',{text:'+'+(gm.length-5)})]:[])),
+h('div',{class:'bdmd',text:gm.map(function(x){return x.d}).join(' · ')||'—'})]))})(m)}
+box.appendChild(grid);
+if(S.bdMon){var pm=L.filter(function(x){return x.m===S.bdMon}).sort(function(a,b){return a.d-b.d}),panel=h('div',{class:'bdpanel',id:'bdPanel'},[h('div',{class:'bdph',text:(S.lang==='th'?MLTH:MLEN)[S.bdMon-1]})]);
+if(pm.length)pm.forEach(function(it){panel.appendChild(bdRow(it,t))});else panel.appendChild(h('div',{class:'empty',text:t.bdEmptyMon}));box.appendChild(panel)}}
+function openBd(){S.bdMon=null;S.bdTab='soon';renderBd();$('bdOverlay').hidden=false;try{history.replaceState(null,'','#birthdays')}catch(e){}$('bdBody').scrollTop=0;$('bdOverlay').firstElementChild.focus()}
+function closeBd(){$('bdOverlay').hidden=true;try{if(location.hash==='#birthdays')history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function openFromHash(){if(location.hash==='#birthdays'&&$('bdOverlay').hidden){openBd();return}var m=location.hash.match(/^#lhan=(\d+)/);if(m&&R[+m[1]]&&S.profile!==+m[1])openProfile(+m[1])}
 async function copyProfileLink(){var id=S.profile;if(!id)return;var url=profileUrl(id);
 try{await navigator.clipboard.writeText(url);toast(T().copied)}catch(e){window.prompt('Link',url)}}
 function loadPhoto(id){return new Promise(function(res){var i=new Image(),t=setTimeout(function(){res(null)},4000);i.onload=function(){clearTimeout(t);res(i)};i.onerror=function(){clearTimeout(t);res(null)};i.src=img(id)})}
@@ -249,7 +298,7 @@ try{var pid=S.profile,pv={birthday:$('fBirth').value.trim(),guardian:$('fGuard')
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-lid]');if(!t||t.closest('#grid,#chosen,#toast'))return;var id=+t.getAttribute('data-lid');if(R[id]&&id!==S.profile)openProfile(id)});
 // pull down from the top of the page to refresh the data (touch screens)
 (function(){var el=$('ptr'),y0=0,pull=0,on=false,busyR=false,TH=70;
-function openAny(){return !$('overlay').hidden||!$('loginOverlay').hidden}
+function openAny(){return !$('bdOverlay').hidden||!$('overlay').hidden||!$('loginOverlay').hidden}
 function setP(d){pull=d;el.style.transform='translateY('+(Math.min(d,90)-50)+'px) rotate('+(d*4)+'deg)';el.style.opacity=Math.min(1,d/TH)}
 function reset(){el.classList.add('anim');el.classList.remove('go');el.style.transform='';el.style.opacity='';setTimeout(function(){el.classList.remove('anim')},250)}
 document.addEventListener('touchstart',function(e){on=false;if(busyR||openAny()||e.touches.length!==1)return;if((window.scrollY||document.documentElement.scrollTop)>0)return;y0=e.touches[0].clientY;on=true;el.classList.remove('anim')},{passive:true});
@@ -265,7 +314,12 @@ $('top').addEventListener('scroll',topFade,{passive:true});
 $('shareBtn').addEventListener('click',shareProfile);
 $('dlBtn').addEventListener('click',downloadCard);
 $('copyBtn').addEventListener('click',copyProfileLink);
-window.addEventListener('hashchange',function(){if(/^#lhan=/.test(location.hash))openFromHash();else if(S.profile&&!/^#lhan=/.test(location.hash))closeProfile()});
+window.addEventListener('hashchange',function(){if(location.hash==='#birthdays'){if(S.profile)closeProfile();openFromHash()}else if(!$('bdOverlay').hidden)closeBd();if(/^#lhan=/.test(location.hash))openFromHash();else if(S.profile&&!/^#lhan=/.test(location.hash))closeProfile()});
+$('bdBtn').addEventListener('click',openBd);$('bdClose').addEventListener('click',closeBd);
+$('bdTabSoon').addEventListener('click',function(){S.bdTab='soon';renderBd();$('bdBody').scrollTop=0});$('bdTabYear').addEventListener('click',function(){S.bdTab='year';renderBd();$('bdBody').scrollTop=0});
+$('bdOverlay').addEventListener('click',function(e){if(e.target===$('bdOverlay'))closeBd()});$('bdOverlay').addEventListener('keydown',function(e){if(e.key==='Escape')closeBd()});
+$('themeBtn').addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')!=='dark';setTheme(d?'dark':'light',true)});
+try{if(window.matchMedia)matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){var sv=null;try{sv=localStorage.getItem('lgc-theme')}catch(x){}if(sv!=='dark'&&sv!=='light')setTheme(e.matches?'dark':'light',false)})}catch(e){}
 $('langBtn').addEventListener('click',function(){S.lang=S.lang==='th'?'en':'th';try{localStorage.setItem('lgc-lang',S.lang)}catch(e){}renderAll()});
 $('adminBtn').addEventListener('click',function(){if(!S.owner&&S.canTry){openLogin();return}if(S.pick&&S.owner&&window.LGC_API_URL&&!window.claude){adminKey='';S.owner=false;S.pick=false;S.picked=[];S.editId='';S.canTry=location.hash==='#admin';try{localStorage.removeItem('lgc-key')}catch(e){}renderAll();return}S.pick=!S.pick;S.picked=[];S.editId='';renderAll();if(S.profile)renderModal(true);if(S.pick&&!S.profile)$('toolbar').scrollIntoView({block:'start',behavior:'smooth'})});
 $('visitDate').value=S.date;$('visitDate').addEventListener('change',function(e){S.date=e.target.value});
