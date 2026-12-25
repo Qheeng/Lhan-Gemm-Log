@@ -39,7 +39,7 @@ var now=new Date();
 var S={lang:'th',owner:false,pick:false,visits:[],info:{},picked:[],date:ymd(now),calY:now.getFullYear(),calM:now.getMonth(),selDay:'',profile:0,loaded:false,dbOk:null,slow:false,delArm:''};
 try{var sv=localStorage.getItem('lgc-lang');if(sv==='en'||sv==='th')S.lang=sv}catch(e){}
 S.csvVisits=[];S.apiVisits=[];S.csvInfo={};S.dbInfo={};S.csvRoster=[];S.apiRoster=[];S.order=[];S.showUnborn=false;S.editId='';
-var BUILTIN_N=NAMES.length,R={},IDS=[],NIDX={},POS={},PALETTE=['#8fd0ff','#ffb3cd','#ffe27a','#b7e5a0','#d1b8ff','#ffc999'];
+var BUILTIN_N=NAMES.length,R={},IDS=[],NIDX={},POS={},SLUG={},BYSLUG={},PALETTE=['#8fd0ff','#ffb3cd','#ffe27a','#b7e5a0','#d1b8ff','#ffc999'];
 function okColor(c){c=String(c||'').trim();return /^#[0-9a-fA-F]{6}$/.test(c)?c:''}
 function rebuildRoster(){R={};NAMES.forEach(function(n,i){R[i+1]={id:i+1,name:n.toUpperCase(),color:COL[i],builtin:true}});
 S.csvRoster.forEach(function(x){R[x.id]={id:x.id,name:x.name.toUpperCase(),color:x.color,csv:true}});
@@ -47,7 +47,9 @@ S.apiRoster.forEach(function(x){if(!R[x.id])R[x.id]={id:x.id,name:x.name.toUpper
 IDS=Object.keys(R).map(Number).sort(function(a,b){return a-b});NIDX={};IDS.forEach(function(id){NIDX[norm(R[id].name)]=id});
 // display order: data/order.csv first (top to bottom), anyone not listed follows by id
 POS={};S.order.forEach(function(n,i){var id=NIDX[n];if(id&&POS[id]===undefined)POS[id]=i});
-IDS.sort(function(a,b){var pa=POS[a]===undefined?1e6+a:POS[a],pb=POS[b]===undefined?1e6+b:POS[b];return pa-pb})}
+IDS.sort(function(a,b){var pa=POS[a]===undefined?1e6+a:POS[a],pb=POS[b]===undefined?1e6+b:POS[b];return pa-pb});
+// readable link names: rexxa, mr-saturnworld, look-khunnoo (a number is added only if two names would collide)
+SLUG={};BYSLUG={};IDS.forEach(function(id){var s=String(R[id].name).toLowerCase().trim().replace(/[^a-z0-9\u0e00-\u0e7f]+/g,'-').replace(/^-+|-+$/g,'')||String(id);if(BYSLUG[s])s+='-'+id;SLUG[id]=s;BYSLUG[s]=id})}
 function nm(id){return R[id]?R[id].name:'?'}
 function cl(id){return R[id]?R[id].color:'#8aa4c8'}
 function initial(n){return Array.from(String(n).trim())[0]||'?'}
@@ -185,10 +187,17 @@ tl.appendChild(h('div',{class:'tli',style:'border-color:'+cl(id)+'55'},[h('span'
 h('div',{class:'top'},[h('b',{text:fmt(v.date)}),h('span',{class:'wdbadge',style:'background:'+WDC[wday(v.date)],text:wdName(wday(v.date))}),h('span',{text:S.lang==='th'?'ครั้งที่ '+n:'Visit #'+n})]),
 h('div',{class:'with'},[h('span',{text:mates.length?t.withTxt:t.solo})].concat(mates.map(function(x){return im(x,30)})))]))})}
 var canShareFiles=!!(navigator.canShare&&navigator.share);
-function profileUrl(id){return location.href.split('#')[0]+'#lhan='+id}
+// links look like  https://site/rexxa  (needs the rewrite in vercel.json); old ones like #lhan=20 and #lhan=rexxa keep working
+var WEB=/^https?:$/.test(location.protocol);
+var BASE=(function(){var p=location.pathname,seg=p.split('/'),last='';try{last=decodeURIComponent(seg[seg.length-1]||'')}catch(e){}if(last&&/^[a-z0-9\u0e00-\u0e7f-]+$/i.test(last))return seg.slice(0,-1).join('/')+'/';return p.replace(/[^\/]*$/,'')})();
+function lhanFromUrl(){var k='',m=location.hash.match(/^#lhan=(.+)$/);try{if(m)k=decodeURIComponent(m[1]);else if(WEB){var p=decodeURIComponent(location.pathname);if(p.indexOf(BASE)===0)k=p.slice(BASE.length).replace(/\/$/,'')}}catch(e){k=''}
+if(!k||k.indexOf('/')>=0)return 0;if(/^\d+$/.test(k))return R[+k]?+k:0;k=k.toLowerCase();return BYSLUG[k]||NIDX[norm(k)]||0}
+function profileUrl(id){var k=SLUG[id]||id;return WEB?location.origin+BASE+encodeURIComponent(k):location.href.split('#')[0]+'#lhan='+encodeURIComponent(k)}
+function setProfileUrl(id){var k=SLUG[id]||id;try{history.replaceState(null,'',WEB?BASE+encodeURIComponent(k)+location.search:'#lhan='+encodeURIComponent(k))}catch(e){}}
+function clearProfileUrl(){try{if(lhanFromUrl())history.replaceState(null,'',WEB?BASE+location.search:location.pathname+location.search)}catch(e){}}
 function drawQr(id){var box=$('mQr');box.textContent='';if(!window.qrcode)return;try{var q=window.qrcode(0,'L');q.addData(profileUrl(id));q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
-function openProfile(id){S.profile=id;renderModal(true);drawQr(id);$('shareBtn').hidden=!canShareFiles;try{history.replaceState(null,'','#lhan='+id)}catch(e){}$('overlay').hidden=false;$('mBody').scrollTop=0;$('mClose').focus()}
-function closeProfile(){S.profile=0;S.fromBd=false;$('overlay').hidden=true;try{if(/^#lhan=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function openProfile(id){S.profile=id;renderModal(true);drawQr(id);$('shareBtn').hidden=!canShareFiles;setProfileUrl(id);$('overlay').hidden=false;$('mBody').scrollTop=0;$('mClose').focus()}
+function closeProfile(){S.profile=0;S.fromBd=false;$('overlay').hidden=true;clearProfileUrl()}
 // ---- birthday page: next birthday up top, then the whole year by month ----
 function bdList(){var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),out=[];
 IDS.forEach(function(id){var b=fixDate((S.info[id]||{}).birthday||'');if(!b)return;var y=+b.slice(0,4),m=+b.slice(5,7),d=+b.slice(8,10),nx=new Date(t0.getFullYear(),m-1,d);if(nx<t0)nx=new Date(t0.getFullYear()+1,m-1,d);
@@ -238,7 +247,7 @@ if(S.bdMon){var pm=L.filter(function(x){return x.m===S.bdMon}).sort(function(a,b
 if(pm.length)pm.forEach(function(it){panel.appendChild(bdRow(it,t))});else panel.appendChild(h('div',{class:'empty',text:t.bdEmptyMon}));box.appendChild(panel)}}
 function openBd(keep){if(!keep){S.bdMon=null;S.bdTab='soon';S.bdScroll=0}renderBd();$('bdOverlay').hidden=false;try{history.replaceState(null,'','#birthdays')}catch(e){}$('bdBody').scrollTop=keep?(S.bdScroll||0):0;$('bdOverlay').firstElementChild.focus()}
 function closeBd(){$('bdOverlay').hidden=true;try{if(location.hash==='#birthdays')history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function openFromHash(){if(location.hash==='#birthdays'&&$('bdOverlay').hidden){openBd();return}var m=location.hash.match(/^#lhan=(\d+)/);if(m&&R[+m[1]]&&S.profile!==+m[1])openProfile(+m[1])}
+function openFromHash(){if(location.hash==='#birthdays'&&$('bdOverlay').hidden){openBd();return}var id=lhanFromUrl();if(id&&S.profile!==id)openProfile(id)}
 async function copyProfileLink(){var id=S.profile;if(!id)return;var url=profileUrl(id);
 try{await navigator.clipboard.writeText(url);toast(T().copied)}catch(e){window.prompt('Link',url)}}
 function loadPhoto(id){return new Promise(function(res){var i=new Image(),t=setTimeout(function(){res(null)},4000);i.onload=function(){clearTimeout(t);res(i)};i.onerror=function(){clearTimeout(t);res(null)};i.src=img(id)})}
@@ -316,7 +325,7 @@ $('top').addEventListener('scroll',topFade,{passive:true});
 $('shareBtn').addEventListener('click',shareProfile);
 $('dlBtn').addEventListener('click',downloadCard);
 $('copyBtn').addEventListener('click',copyProfileLink);
-window.addEventListener('hashchange',function(){if(location.hash==='#birthdays'){if(S.profile)closeProfile();openFromHash()}else if(!$('bdOverlay').hidden)closeBd();if(/^#lhan=/.test(location.hash))openFromHash();else if(S.profile&&!/^#lhan=/.test(location.hash))closeProfile()});
+window.addEventListener('hashchange',function(){if(location.hash==='#birthdays'){if(S.profile)closeProfile();openFromHash()}else if(!$('bdOverlay').hidden)closeBd();if(lhanFromUrl())openFromHash();else if(S.profile)closeProfile()});
 $('bdBtn').addEventListener('click',function(){openBd()});$('mBack').addEventListener('click',bdBack);$('bdClose').addEventListener('click',closeBd);
 $('bdTabSoon').addEventListener('click',function(){S.bdTab='soon';renderBd();$('bdBody').scrollTop=0});$('bdTabYear').addEventListener('click',function(){S.bdTab='year';renderBd();$('bdBody').scrollTop=0});
 $('bdOverlay').addEventListener('click',function(e){if(e.target===$('bdOverlay'))closeBd()});$('bdOverlay').addEventListener('keydown',function(e){if(e.key==='Escape')closeBd()});

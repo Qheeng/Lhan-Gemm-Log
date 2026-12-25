@@ -1,5 +1,8 @@
 {
   "headers": [
     { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ],
+  "rewrites": [
+    { "source": "/:lhan", "destination": "/index.html" }
   ]
 }
