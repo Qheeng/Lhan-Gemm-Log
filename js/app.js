@@ -2,7 +2,7 @@
 'use strict';
 var NAMES=['King Man','Babii','Polcasan','Mr. SaturnWorld','PaoDy','PermPoon','ToMaFox','Jaidee','Avocean','Yuzu Mumu','Look KhunNoo','Samruay','Nong Nooong','Domiia','Wesley','Jummo','Guinzly','Momo','Ceri','Rexxa','PonPon','Ting Ting','MuvMuv','Lunar','Any','Vimmy','Jewel','Metaa','NilkNhake','Smyle','Neona','Renjin','Lykyou','Flarey','Lume'];
 var COL=['#df3e44','#4aa83a','#1368a9','#825b32','#e8567c','#2fa9a4','#f2622e','#d9a800','#8862af','#e1490a','#e56a9e','#4a9fd0','#6597cc','#373739','#d54c56','#c9b400','#633693','#8073c2','#d9b000','#c98548','#542e1b','#473425','#6aa84f','#43becd','#f27241','#c09f90','#e0607a','#5aa86a','#3d7abb','#4aa0dc','#e0508f','#835f3f','#2aa9e0','#ad322d','#716b75'];
-var TH={bdBtn:'🎂 วันเกิด',bdTitle:'วันเกิดหลาน',bdSoon:'ใกล้ถึง',bdArrL:'เลื่อนไปทางซ้าย',bdArrR:'เลื่อนไปทางขวา',bdNext:'วันเกิดถัดไปอีก',bdUnit:'วัน',bdThen:'ต่อไป',bdYear:'ทั้งปี',bdEmptyMon:'เดือนนี้ไม่มีวันเกิด',bdToday:'วันนี้วันเกิด!',bdTomorrow:'พรุ่งนี้',bdIn:'อีก {n} วัน',bdAge:'ครบ {n} ปี',bdBorn:'เกิด',bdNone:'ยังไม่มีข้อมูลวันเกิด',bdClose:'ปิด',langAria:'เปลี่ยนภาษา (ไทย / English)',themeDark:'เปลี่ยนเป็นโหมดมืด',themeLight:'เปลี่ยนเป็นโหมดสว่าง',langBtn:'EN',title:'สมุดบันทึกคาเฟ่หลานเจม',sub:'นับทุกครั้งที่หลานๆ มาคาเฟ่ ใครมาบ่อยที่สุด วันไหนมีใครมาบ้าง ดูได้ในที่เดียว',
+var TH={bdBtn:'🎂 วันเกิด',bdTitle:'วันเกิดหลาน',back:'กลับ',bdSoon:'ใกล้ถึง',bdArrL:'เลื่อนไปทางซ้าย',bdArrR:'เลื่อนไปทางขวา',bdNext:'วันเกิดถัดไปอีก',bdUnit:'วัน',bdThen:'ต่อไป',bdYear:'ทั้งปี',bdEmptyMon:'เดือนนี้ไม่มีวันเกิด',bdToday:'วันนี้วันเกิด!',bdTomorrow:'พรุ่งนี้',bdIn:'อีก {n} วัน',bdAge:'ครบ {n} ปี',bdBorn:'เกิด',bdNone:'ยังไม่มีข้อมูลวันเกิด',bdClose:'ปิด',langAria:'เปลี่ยนภาษา (ไทย / English)',themeDark:'เปลี่ยนเป็นโหมดมืด',themeLight:'เปลี่ยนเป็นโหมดสว่าง',langBtn:'EN',title:'สมุดบันทึกคาเฟ่หลานเจม',sub:'นับทุกครั้งที่หลานๆ มาคาเฟ่ ใครมาบ่อยที่สุด วันไหนมีใครมาบ้าง ดูได้ในที่เดียว',
 logTitle:'บันทึกการมาคาเฟ่',logHint:'เลือกวันที่ แล้วแตะหลานที่มาในวันนั้นด้านล่าง เลือกได้หลายคน',date:'วันที่',save:'บันทึก',clear:'ล้างที่เลือก',
 top:'อันดับหลานที่มาบ่อยที่สุด',recent:'การมาล่าสุด',all:'หลานๆ ทั้ง 35 คน',birthday:'วันเกิด',debut:'วันคลอด',firstJob:'งานแรก',guardian:'ผู้ปกครอง',unset:'ยังไม่ระบุ',
 hist:'ประวัติการมาคาเฟ่',saveInfo:'บันทึกข้อมูล',admin:'โหมดแอดมิน',adminOff:'ออกจากโหมดแอดมิน',loading:'กำลังโหลดข้อมูล…',
@@ -11,7 +11,7 @@ noRecent:'ยังไม่มีรายการ',dayHint:'แตะวั�
 remove:'ลบรายการนี้',tapView:'แตะหลานแต่ละคนเพื่อดูโปรไฟล์และสถิติ',tapPick:'โหมดแอดมิน: แตะเพื่อเลือกหลานที่มาในวันนั้น',
 saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการแก้ไข',editing:'กำลังแก้ไขรายการวันที่ ',saveEdit:'บันทึกการแก้ไข',addLhanTitle:'เพิ่มหลานใหม่',newName:'ชื่อหลาน',newColor:'สีประจำตัว',addLhan:'เพิ่มหลาน',addLhanHint:'หลานใหม่จะใช้วงกลมสีกับตัวอักษรแรกของชื่อไปก่อน ถ้าจะใส่รูป ให้นำไฟล์ PNG ไปไว้ในโฟลเดอร์ img แล้วตั้งชื่อเป็น p ตามด้วยเลขรหัส เช่น p36.png (เลขรหัสดูได้ใน Sheet แท็บ roster)',manage:'จัดการรายการที่บันทึกไว้',edit:'แก้ไข',del:'ลบ',delLhan:'ลบหลานคนนี้',needName:'ใส่ชื่อหลานก่อน',dupName:'มีชื่อนี้อยู่แล้ว',editInfo:'แก้ข้อมูล',noManage:'ยังไม่มีรายการ',confirmShort:'ยืนยันลบ?',csvTag:'จากไฟล์ CSV',loginTitle:'เข้าสู่โหมดแอดมิน',cancel:'ยกเลิก',share:'แชร์',download:'ดาวน์โหลดรูป',copyLink:'คัดลอกลิงก์',copied:'คัดลอกลิงก์แล้ว',making:'กำลังสร้างรูป…',imgSaved:'บันทึกรูปแล้ว',imgFail:'สร้างรูปไม่สำเร็จ',topAll:'ดูทั้งหมด',showUnborn:'แสดงหลานที่ยังไม่คลอด',hideUnborn:'ซ่อนหลานที่ยังไม่คลอด',topLess:'ย่อลง',refreshed:'อัปเดตข้อมูลแล้ว',refreshFail:'อัปเดตไม่สำเร็จ',wdTitle:'วันที่มาบ่อย',noConn:'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง',adminMore:'เพิ่มหลานใหม่ / จัดการรายการที่บันทึกไว้',failedBg:'บันทึกไม่สำเร็จ ข้อมูลถูกย้อนกลับแล้ว ลองใหม่อีกครั้ง',search:'ค้นหาชื่อหลาน…',noMatch:'ไม่พบหลานที่ค้นหา',saving:'กำลังบันทึก…',checking:'กำลังตรวจสอบรหัส…',removing:'กำลังลบ…',adminKey:'รหัสแอดมิน',unlock:'เข้าสู่ระบบ',wrongKey:'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้',failed:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',needPick:'เลือกหลานอย่างน้อย 1 คนก่อน',confirmDel:'ลบอีกครั้งเพื่อยืนยัน',deleted:'ลบแล้ว',
 solo:'มาคนเดียว',withTxt:'มากับ',noVisit:'ยังไม่เคยบันทึกการมา',lastVisit:'ล่าสุด '};
-var EN={bdBtn:'🎂 Birthdays',bdTitle:'Lhan birthdays',bdSoon:'Coming up',bdArrL:'Scroll left',bdArrR:'Scroll right',bdNext:'Next birthday in',bdUnit:'days',bdThen:'Coming up',bdYear:'All year',bdEmptyMon:'No birthdays this month',bdToday:'Birthday today!',bdTomorrow:'Tomorrow',bdIn:'In {n} days',bdAge:'Turns {n}',bdBorn:'Born',bdNone:'No birthdays recorded yet',bdClose:'Close',langAria:'Change language (ไทย / English)',themeDark:'Switch to dark mode',themeLight:'Switch to light mode',langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
+var EN={bdBtn:'🎂 Birthdays',bdTitle:'Lhan birthdays',back:'Back',bdSoon:'Coming up',bdArrL:'Scroll left',bdArrR:'Scroll right',bdNext:'Next birthday in',bdUnit:'days',bdThen:'Coming up',bdYear:'All year',bdEmptyMon:'No birthdays this month',bdToday:'Birthday today!',bdTomorrow:'Tomorrow',bdIn:'In {n} days',bdAge:'Turns {n}',bdBorn:'Born',bdNone:'No birthdays recorded yet',bdClose:'Close',langAria:'Change language (ไทย / English)',themeDark:'Switch to dark mode',themeLight:'Switch to light mode',langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
 logTitle:'Log a café visit',logHint:'Pick a date, then tap every lhan who came that day below.',date:'Date',save:'Save',clear:'Clear picks',
 top:'Most frequent visitors',recent:'Latest visits',all:'All 35 lhans',birthday:'Birthday',debut:'Debut day',firstJob:'First event',guardian:'Guardian',unset:'Not set yet',
 hist:'Café visit history',saveInfo:'Save info',admin:'Admin mode',adminOff:'Exit admin mode',loading:'Loading data…',
@@ -167,7 +167,7 @@ function renderPicked(){var n=S.picked.length;var ch=$('chosen');ch.textContent=
 function renderAdminUi(){$('adminBtn').hidden=!(S.owner||S.canTry);$('adminPanel').hidden=!(S.owner&&S.pick);$('pickRow').hidden=!(S.owner&&S.pick);renderPicked();renderEditNote();renderManage()}
 function renderAll(){applyText();if(!$('bdOverlay').hidden)renderBd();renderStatus();renderTop();renderCal();renderRecent();renderGrid();renderAdminUi();if(S.profile)renderModal(false)}
 
-function renderModal(full){var id=S.profile,st=stats(),t=T();if(!id)return;if(!R[id]){closeProfile();return}
+function renderModal(full){var id=S.profile,st=stats(),t=T();if(!id)return;if(!R[id]){closeProfile();return}$('mBack').hidden=!S.fromBd;$('mBack').setAttribute('aria-label',t.back);
 $('mImg').textContent='';$('mImg').appendChild(im(id,118));$('mName').textContent=nm(id);$('modal').style.setProperty('--lc',cl(id));$('modal').style.background='linear-gradient(135deg,#d5ecff,'+cl(id)+' 50%,#8fd0ff)';$('mArt').style.background='linear-gradient(135deg,'+cl(id)+'cc,#ffffffee)';
 var c=st.count[id]||0,r=c?st.rank[id]:'-';
 $('mLine').textContent=S.lang==='th'?c+' ครั้ง':c+(c===1?' visit':' visits');var rk=$('mRank');rk.hidden=!c;rk.textContent=c?'#'+r:'';
@@ -188,7 +188,7 @@ var canShareFiles=!!(navigator.canShare&&navigator.share);
 function profileUrl(id){return location.href.split('#')[0]+'#lhan='+id}
 function drawQr(id){var box=$('mQr');box.textContent='';if(!window.qrcode)return;try{var q=window.qrcode(0,'L');q.addData(profileUrl(id));q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
 function openProfile(id){S.profile=id;renderModal(true);drawQr(id);$('shareBtn').hidden=!canShareFiles;try{history.replaceState(null,'','#lhan='+id)}catch(e){}$('overlay').hidden=false;$('mBody').scrollTop=0;$('mClose').focus()}
-function closeProfile(){S.profile=0;$('overlay').hidden=true;try{if(/^#lhan=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function closeProfile(){S.profile=0;S.fromBd=false;$('overlay').hidden=true;try{if(/^#lhan=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 // ---- birthday page: next birthday up top, then the whole year by month ----
 function bdList(){var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),out=[];
 IDS.forEach(function(id){var b=fixDate((S.info[id]||{}).birthday||'');if(!b)return;var y=+b.slice(0,4),m=+b.slice(5,7),d=+b.slice(8,10),nx=new Date(t0.getFullYear(),m-1,d);if(nx<t0)nx=new Date(t0.getFullYear()+1,m-1,d);
@@ -196,7 +196,9 @@ out.push({id:id,y:y,m:m,d:d,days:Math.round((nx-t0)/864e5),age:nx.getFullYear()-
 return out.sort(function(a,b){return a.days-b.days||IDS.indexOf(a.id)-IDS.indexOf(b.id)})}
 function bdDate(it){return S.lang==='th'?it.d+' '+MS()[it.m-1]:MS()[it.m-1]+' '+it.d}
 function bdWhen(it,t){return it.days===0?t.bdToday:it.days===1?t.bdTomorrow:t.bdIn.replace('{n}',it.days)}
-function bdOpen(id){closeBd();openProfile(id)}
+// opened a profile from the birthday page: remember where we were so the profile can step back to it
+function bdOpen(id){S.bdScroll=$('bdBody').scrollTop;closeBd();openProfile(id);S.fromBd=true;renderModal(false)}
+function bdBack(){closeProfile();openBd(true)}
 function bdRow(it,t){return h('button',{type:'button',class:'bdrow'+(it.days===0?' now':''),style:'border-left-color:'+cl(it.id),onclick:function(){bdOpen(it.id)}},[im(it.id,44),h('div',{class:'bdmid'},[h('b',{text:nm(it.id)}),h('small',{text:bdDate(it)+' · '+t.bdBorn+' '+it.y+(it.age>0?' · '+t.bdAge.replace('{n}',it.age):'')})]),h('span',{class:'bdwhen'+(it.days<=7?' near':''),text:bdWhen(it,t)})])}
 function renderBd(){var t=T(),box=$('bdBody');box.textContent='';$('bdTitle').textContent=t.bdTitle;$('bdClose').setAttribute('aria-label',t.bdClose);
 $('bdTabSoon').textContent=t.bdSoon;$('bdTabYear').textContent=t.bdYear;var tab=S.bdTab||'soon';$('bdTabSoon').classList.toggle('on',tab==='soon');$('bdTabYear').classList.toggle('on',tab==='year');$('bdTabSoon').setAttribute('aria-selected',String(tab==='soon'));$('bdTabYear').setAttribute('aria-selected',String(tab==='year'));
@@ -234,7 +236,7 @@ h('div',{class:'bdmd',text:gm.map(function(x){return x.d}).join(' · ')||'—'})
 box.appendChild(grid);
 if(S.bdMon){var pm=L.filter(function(x){return x.m===S.bdMon}).sort(function(a,b){return a.d-b.d}),panel=h('div',{class:'bdpanel',id:'bdPanel'},[h('div',{class:'bdph',text:(S.lang==='th'?MLTH:MLEN)[S.bdMon-1]})]);
 if(pm.length)pm.forEach(function(it){panel.appendChild(bdRow(it,t))});else panel.appendChild(h('div',{class:'empty',text:t.bdEmptyMon}));box.appendChild(panel)}}
-function openBd(){S.bdMon=null;S.bdTab='soon';renderBd();$('bdOverlay').hidden=false;try{history.replaceState(null,'','#birthdays')}catch(e){}$('bdBody').scrollTop=0;$('bdOverlay').firstElementChild.focus()}
+function openBd(keep){if(!keep){S.bdMon=null;S.bdTab='soon';S.bdScroll=0}renderBd();$('bdOverlay').hidden=false;try{history.replaceState(null,'','#birthdays')}catch(e){}$('bdBody').scrollTop=keep?(S.bdScroll||0):0;$('bdOverlay').firstElementChild.focus()}
 function closeBd(){$('bdOverlay').hidden=true;try{if(location.hash==='#birthdays')history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function openFromHash(){if(location.hash==='#birthdays'&&$('bdOverlay').hidden){openBd();return}var m=location.hash.match(/^#lhan=(\d+)/);if(m&&R[+m[1]]&&S.profile!==+m[1])openProfile(+m[1])}
 async function copyProfileLink(){var id=S.profile;if(!id)return;var url=profileUrl(id);
@@ -315,7 +317,7 @@ $('shareBtn').addEventListener('click',shareProfile);
 $('dlBtn').addEventListener('click',downloadCard);
 $('copyBtn').addEventListener('click',copyProfileLink);
 window.addEventListener('hashchange',function(){if(location.hash==='#birthdays'){if(S.profile)closeProfile();openFromHash()}else if(!$('bdOverlay').hidden)closeBd();if(/^#lhan=/.test(location.hash))openFromHash();else if(S.profile&&!/^#lhan=/.test(location.hash))closeProfile()});
-$('bdBtn').addEventListener('click',openBd);$('bdClose').addEventListener('click',closeBd);
+$('bdBtn').addEventListener('click',function(){openBd()});$('mBack').addEventListener('click',bdBack);$('bdClose').addEventListener('click',closeBd);
 $('bdTabSoon').addEventListener('click',function(){S.bdTab='soon';renderBd();$('bdBody').scrollTop=0});$('bdTabYear').addEventListener('click',function(){S.bdTab='year';renderBd();$('bdBody').scrollTop=0});
 $('bdOverlay').addEventListener('click',function(e){if(e.target===$('bdOverlay'))closeBd()});$('bdOverlay').addEventListener('keydown',function(e){if(e.key==='Escape')closeBd()});
 $('themeBtn').addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')!=='dark';setTheme(d?'dark':'light',true)});

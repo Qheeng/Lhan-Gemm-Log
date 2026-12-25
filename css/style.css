@@ -4,7 +4,7 @@ body{margin:0;font-family:'Anuphan',system-ui,sans-serif;color:#12305c;backgroun
 button,input{font-family:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid #1f6fe5;outline-offset:2px}
-.root{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#a9d8ff 0,#cfe9ff 380px,#eaf6ff 820px,#f3faff 100%)}
+.root{min-height:100vh;position:relative;overflow:hidden;overflow:clip;background:linear-gradient(#a9d8ff 0,#cfe9ff 380px,#eaf6ff 820px,#f3faff 100%)}
 .hill{position:absolute;left:-6%;right:-6%;bottom:0;height:130px;background:#c9efb0;border-radius:50% 50% 0 0/100% 100% 0 0}
 .bush{position:absolute;border-radius:50%;background:#a8e08a}
 .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:24px 20px 150px;display:flex;flex-direction:column;gap:24px}
@@ -410,3 +410,32 @@ html[data-theme="dark"] .bdarr{background:#243b61;border-color:#2f4a76;color:#e8
 /* both birthday tabs get the same popup size; only the inside scrolls */
 .bdm{height:min(720px,calc(100dvh - 32px))}
 .bdscroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+
+/* header: brand on the left, controls on the right; the admin button follows them */
+header{justify-content:flex-start}
+.brand{margin-right:auto}
+#mBack{flex:none;width:40px;height:40px;font-size:24px;line-height:1;padding:0 0 3px}
+#mBack[hidden]{display:none}
+
+/* phones: language + theme stay in the header (compact); only the birthday button floats at the bottom */
+@media(max-width:600px){
+header{flex-wrap:nowrap;gap:8px}
+.brand{gap:8px;min-width:0}
+.brand img{width:42px;height:42px}
+.brand span{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btns{flex:none;flex-wrap:nowrap;gap:6px}
+.btns .langseg,.btns .pill.ic{height:40px;min-height:40px}
+.btns .pill.ic{width:40px}
+.btns .langseg span{min-width:34px;padding:0 6px;line-height:30px}
+.btns .langseg::before{top:2px;bottom:2px;left:2px;width:calc(50% - 2px)}
+#bdBtn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;height:48px;min-height:48px;padding:0 18px;box-shadow:0 8px 20px rgba(40,90,160,.35),0 0 0 2px #fff;white-space:nowrap}
+.wrap{padding-bottom:110px}
+.toast{bottom:84px}
+}
+html[data-theme="dark"] #bdBtn{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 2px #2f4a76}
+
+/* frozen header: stays on screen while the page scrolls */
+header{position:sticky;top:8px;z-index:25;padding:8px 12px;border-radius:26px;background:rgba(214,236,255,.95);box-shadow:0 4px 0 rgba(90,150,220,.18),0 8px 22px rgba(40,90,160,.14)}
+.toolbar{top:84px}
+@media(max-width:600px){header{top:6px;padding:6px 8px;border-radius:24px}.toolbar{top:70px}}
+html[data-theme="dark"] header{background:rgba(20,42,79,.86);box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.35)}
