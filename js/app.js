@@ -9,7 +9,7 @@ hist:'ประวัติการมาคาเฟ่',saveInfo:'บัน�
 slow:'ยังติดต่อฐานข้อมูลไม่ได้ ข้อมูลที่เห็นอาจไม่ล่าสุด',nodb:'หน้านี้ต้องเข้าสู่ระบบ Claude ก่อนจึงจะดูข้อมูลได้',noData:'ยังไม่มีการบันทึกการมาคาเฟ่',
 noRecent:'ยังไม่มีรายการ',dayHint:'แตะวันที่ที่มีจุดสี เพื่อดูว่าหลานคนไหนมา',came:'หลานที่มา',prev:'เดือนก่อนหน้า',next:'เดือนถัดไป',close:'ปิด',
 remove:'ลบรายการนี้',tapView:'แตะหลานแต่ละคนเพื่อดูโปรไฟล์และสถิติ',tapPick:'โหมดแอดมิน: แตะเพื่อเลือกหลานที่มาในวันนั้น',
-saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการแก้ไข',editing:'กำลังแก้ไขรายการวันที่ ',saveEdit:'บันทึกการแก้ไข',addLhanTitle:'เพิ่มหลานใหม่',newName:'ชื่อหลาน',newColor:'สีประจำตัว',addLhan:'เพิ่มหลาน',addLhanHint:'หลานใหม่จะใช้วงกลมสีกับตัวอักษรแรกของชื่อไปก่อน ถ้าจะใส่รูป ให้นำไฟล์ PNG ไปไว้ในโฟลเดอร์ img แล้วตั้งชื่อเป็น p ตามด้วยเลขรหัส เช่น p36.png (เลขรหัสดูได้ใน Sheet แท็บ roster)',manage:'จัดการรายการที่บันทึกไว้',edit:'แก้ไข',del:'ลบ',delLhan:'ลบหลานคนนี้',needName:'ใส่ชื่อหลานก่อน',dupName:'มีชื่อนี้อยู่แล้ว',editInfo:'แก้ข้อมูล',noManage:'ยังไม่มีรายการ',confirmShort:'ยืนยันลบ?',csvTag:'จากไฟล์ CSV',loginTitle:'เข้าสู่โหมดแอดมิน',cancel:'ยกเลิก',refreshed:'อัปเดตข้อมูลแล้ว',refreshFail:'อัปเดตไม่สำเร็จ',wdTitle:'วันที่มาบ่อย',noConn:'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง',adminMore:'เพิ่มหลานใหม่ / จัดการรายการที่บันทึกไว้',failedBg:'บันทึกไม่สำเร็จ ข้อมูลถูกย้อนกลับแล้ว ลองใหม่อีกครั้ง',search:'ค้นหาชื่อหลาน…',noMatch:'ไม่พบหลานที่ค้นหา',saving:'กำลังบันทึก…',checking:'กำลังตรวจสอบรหัส…',removing:'กำลังลบ…',adminKey:'รหัสแอดมิน',unlock:'เข้าสู่ระบบ',wrongKey:'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้',failed:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',needPick:'เลือกหลานอย่างน้อย 1 คนก่อน',confirmDel:'ลบอีกครั้งเพื่อยืนยัน',deleted:'ลบแล้ว',
+saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการแก้ไข',editing:'กำลังแก้ไขรายการวันที่ ',saveEdit:'บันทึกการแก้ไข',addLhanTitle:'เพิ่มหลานใหม่',newName:'ชื่อหลาน',newColor:'สีประจำตัว',addLhan:'เพิ่มหลาน',addLhanHint:'หลานใหม่จะใช้วงกลมสีกับตัวอักษรแรกของชื่อไปก่อน ถ้าจะใส่รูป ให้นำไฟล์ PNG ไปไว้ในโฟลเดอร์ img แล้วตั้งชื่อเป็น p ตามด้วยเลขรหัส เช่น p36.png (เลขรหัสดูได้ใน Sheet แท็บ roster)',manage:'จัดการรายการที่บันทึกไว้',edit:'แก้ไข',del:'ลบ',delLhan:'ลบหลานคนนี้',needName:'ใส่ชื่อหลานก่อน',dupName:'มีชื่อนี้อยู่แล้ว',editInfo:'แก้ข้อมูล',noManage:'ยังไม่มีรายการ',confirmShort:'ยืนยันลบ?',csvTag:'จากไฟล์ CSV',loginTitle:'เข้าสู่โหมดแอดมิน',cancel:'ยกเลิก',topAll:'ดูครบทุกคน',topLess:'ย่อ',refreshed:'อัปเดตข้อมูลแล้ว',refreshFail:'อัปเดตไม่สำเร็จ',wdTitle:'วันที่มาบ่อย',noConn:'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง',adminMore:'เพิ่มหลานใหม่ / จัดการรายการที่บันทึกไว้',failedBg:'บันทึกไม่สำเร็จ ข้อมูลถูกย้อนกลับแล้ว ลองใหม่อีกครั้ง',search:'ค้นหาชื่อหลาน…',noMatch:'ไม่พบหลานที่ค้นหา',saving:'กำลังบันทึก…',checking:'กำลังตรวจสอบรหัส…',removing:'กำลังลบ…',adminKey:'รหัสแอดมิน',unlock:'เข้าสู่ระบบ',wrongKey:'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้',failed:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',needPick:'เลือกหลานอย่างน้อย 1 คนก่อน',confirmDel:'ลบอีกครั้งเพื่อยืนยัน',deleted:'ลบแล้ว',
 solo:'มาคนเดียว',withTxt:'มากับ',noVisit:'ยังไม่เคยบันทึกการมา',lastVisit:'ล่าสุด '};
 var EN={langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
 logTitle:'Log a café visit',logHint:'Pick a date, then tap every lhan who came that day below.',date:'Date',save:'Save',clear:'Clear picks',
@@ -18,7 +18,7 @@ hist:'Café visit history',saveInfo:'Save info',admin:'Admin mode',adminOff:'Exi
 slow:"Can't reach the database yet. What you see may be out of date.",nodb:'Sign in to Claude to see the data on this page.',noData:'No café visits logged yet',
 noRecent:'Nothing yet',dayHint:'Tap a day with colored dots to see which lhans came.',came:'Lhans who came',prev:'Previous month',next:'Next month',close:'Close',
 remove:'Remove this entry',tapView:'Tap a lhan to see their profile and stats',tapPick:'Admin mode: tap to pick who came that day',
-saved:'Saved',cancelEdit:'Cancel edit',editing:'Editing the visit on ',saveEdit:'Save changes',addLhanTitle:'Add a new lhan',newName:'Name',newColor:'Color',addLhan:'Add lhan',addLhanHint:'A new lhan shows a colored circle with the first letter until you add a picture. Put a PNG in the img folder named p plus the id, such as p36.png (the id is in the roster tab of the Sheet).',manage:'Manage saved visits',edit:'Edit',del:'Delete',delLhan:'Delete this lhan',needName:'Enter a name first',dupName:'That name already exists',editInfo:'Edit info',noManage:'Nothing yet',confirmShort:'Confirm delete?',csvTag:'From CSV file',loginTitle:'Admin sign-in',cancel:'Cancel',refreshed:'Updated',refreshFail:'Could not update',wdTitle:'Favorite weekday',noConn:'Could not connect. Try again.',adminMore:'Add a lhan / manage saved visits',failedBg:'Could not save. The change was rolled back. Please try again.',search:'Search lhan name…',noMatch:'No lhan found',saving:'Saving…',checking:'Checking passcode…',removing:'Removing…',adminKey:'Admin passcode',unlock:'Sign in',wrongKey:'Wrong passcode, or could not connect',failed:"Couldn't save. Please try again.",needPick:'Pick at least one lhan first',confirmDel:'Tap again to confirm',deleted:'Removed',
+saved:'Saved',cancelEdit:'Cancel edit',editing:'Editing the visit on ',saveEdit:'Save changes',addLhanTitle:'Add a new lhan',newName:'Name',newColor:'Color',addLhan:'Add lhan',addLhanHint:'A new lhan shows a colored circle with the first letter until you add a picture. Put a PNG in the img folder named p plus the id, such as p36.png (the id is in the roster tab of the Sheet).',manage:'Manage saved visits',edit:'Edit',del:'Delete',delLhan:'Delete this lhan',needName:'Enter a name first',dupName:'That name already exists',editInfo:'Edit info',noManage:'Nothing yet',confirmShort:'Confirm delete?',csvTag:'From CSV file',loginTitle:'Admin sign-in',cancel:'Cancel',topAll:'Show everyone',topLess:'Show less',refreshed:'Updated',refreshFail:'Could not update',wdTitle:'Favorite weekday',noConn:'Could not connect. Try again.',adminMore:'Add a lhan / manage saved visits',failedBg:'Could not save. The change was rolled back. Please try again.',search:'Search lhan name…',noMatch:'No lhan found',saving:'Saving…',checking:'Checking passcode…',removing:'Removing…',adminKey:'Admin passcode',unlock:'Sign in',wrongKey:'Wrong passcode, or could not connect',failed:"Couldn't save. Please try again.",needPick:'Pick at least one lhan first',confirmDel:'Tap again to confirm',deleted:'Removed',
 solo:'Came solo',withTxt:'With',noVisit:'No visits logged yet',lastVisit:'Last visit: '};
 var MSTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MSEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MLTH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],MLEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -79,7 +79,8 @@ var toastT;function toast(msg){var t=$('toast');t.textContent=msg;t.hidden=false
 function stats(){var count={},last={},dayIds={},idWd={},tot=[0,0,0,0,0,0,0];
 S.visits.forEach(function(v){var wd=wday(v.date);tot[wd]+=v.ids.length;v.ids.forEach(function(id){(idWd[id]=idWd[id]||[0,0,0,0,0,0,0])[wd]++});dayIds[v.date]=dayIds[v.date]||[];v.ids.forEach(function(id){count[id]=(count[id]||0)+1;if(!last[id]||v.date>last[id])last[id]=v.date;if(dayIds[v.date].indexOf(id)<0)dayIds[v.date].push(id)})});
 var order=IDS.slice().sort(function(a,b){return (count[b]||0)-(count[a]||0)||a-b});
-return {count:count,last:last,dayIds:dayIds,order:order,idWd:idWd,tot:tot}}
+var rank={};order.forEach(function(id,i){rank[id]=(i&&(count[order[i-1]]||0)===(count[id]||0))?rank[order[i-1]]:i+1});
+return {count:count,last:last,dayIds:dayIds,order:order,rank:rank,idWd:idWd,tot:tot}}
 // text that names the busiest weekday(s) of a counts array
 function topDays(a){var m=Math.max.apply(null,a);if(!m)return null;var d=[];a.forEach(function(n,i){if(n===m)d.push(i)});return {max:m,days:d,sum:a.reduce(function(p,q){return p+q},0)}}
 
@@ -93,14 +94,16 @@ document.title='Lhan Gemm Café Log'}
 function renderStatus(){var t=T(),s=$('status'),m='';
 if(S.dbOk===false)m=t.nodb;else if(!S.loaded)m=S.slow?t.slow:t.loading;else if(S.slow&&!S.loaded)m=t.slow;
 s.textContent=m;s.hidden=!m}
-function renderTop(){var st=stats(),box=$('top');box.textContent='';
-var list=st.order.filter(function(id){return st.count[id]}).slice(0,5);
-if(!list.length){box.appendChild(h('div',{class:'empty',text:T().noData}));return}
-var max=st.count[list[0]],medals=['#ffd84d','#d9e2ee','#f0b27a','#fff','#fff'];
-list.forEach(function(id,i){box.appendChild(h('div',{class:'rank'},[
-h('span',{class:'no',text:String(i+1),style:'background:'+medals[i]}),im(id,52),
-h('div',{class:'mid'},[h('div',{class:'l1'},[h('span',{text:nm(id)}),h('b',{text:String(st.count[id])})]),
-h('div',{class:'bar'},[h('i',{style:'width:'+Math.max(6,Math.round(st.count[id]/max*100))+'%;background:'+cl(id)})])])]))})}
+function renderTop(){var st=stats(),box=$('top'),t=T();box.textContent='';
+var any=st.order.some(function(id){return st.count[id]});
+if(!any){box.appendChild(h('div',{class:'empty',text:t.noData}));$('topMore').hidden=true;return}
+var list=S.topAll?st.order:st.order.filter(function(id){return st.count[id]}).slice(0,5);
+var max=st.count[st.order[0]],medals={1:'#ffd84d',2:'#d9e2ee',3:'#f0b27a'};
+list.forEach(function(id){var n=st.count[id]||0,r=st.rank[id];box.appendChild(h('div',{class:'rank'+(n?'':' zero')},[
+h('span',{class:'no',text:String(r),style:'background:'+(medals[r]&&n?medals[r]:'#fff')}),im(id,52),
+h('div',{class:'mid'},[h('div',{class:'l1'},[h('span',{text:nm(id)}),h('b',{text:String(n)})]),
+h('div',{class:'bar'},[h('i',{style:'width:'+(n?Math.max(6,Math.round(n/max*100)):0)+'%;background:'+cl(id)})])])]))});
+var m=$('topMore');m.hidden=IDS.length<=5;m.textContent=S.topAll?t.topLess:t.topAll+' ('+IDS.length+')'}
 function renderCal(){var st=stats(),t=T();
 $('calTitle').textContent=(S.lang==='th'?MLTH:MLEN)[S.calM]+' '+S.calY;
 var c=$('cal');c.textContent='';(S.lang==='th'?WDTH:WDEN).forEach(function(w){c.appendChild(h('div',{class:'wd',text:w}))});
@@ -144,7 +147,7 @@ function renderAll(){applyText();renderStatus();renderTop();renderCal();renderRe
 
 function renderModal(full){var id=S.profile,st=stats(),t=T();if(!id)return;if(!R[id]){closeProfile();return}
 $('mImg').textContent='';$('mImg').appendChild(im(id,96));$('mName').textContent=nm(id);$('modal').style.boxShadow='inset 0 7px 0 '+cl(id)+',0 20px 60px rgba(18,48,92,.35)';
-var c=st.count[id]||0,r=c?st.order.indexOf(id)+1:'-';
+var c=st.count[id]||0,r=c?st.rank[id]:'-';
 $('mLine').textContent=S.lang==='th'?'มาคาเฟ่ '+c+' ครั้ง · อันดับ '+r+' จาก '+IDS.length:c+(c===1?' visit':' visits')+' · rank '+r+' of '+IDS.length;
 var inf=S.info[id]||{},info=$('mInfo');info.textContent='';
 var edit=S.owner;$('mEdit').hidden=!edit;info.hidden=edit;var rr=R[id];$('fDel').hidden=!(edit&&rr&&!rr.builtin&&!rr.csv);updateFDel();
@@ -210,6 +213,7 @@ busyR=true;el.classList.add('anim','go');el.style.transform='translateY(14px)';e
 try{await loadCsvData();if(api&&api.refresh)await api.refresh();renderAll();toast(T().refreshed)}catch(e){toast(T().refreshFail)}
 busyR=false;pull=0;reset()},{passive:true});
 document.addEventListener('touchcancel',function(){if(on){on=false;reset()}},{passive:true})})();
+$('topMore').addEventListener('click',function(){S.topAll=!S.topAll;renderTop()});
 $('langBtn').addEventListener('click',function(){S.lang=S.lang==='th'?'en':'th';try{localStorage.setItem('lgc-lang',S.lang)}catch(e){}renderAll()});
 $('adminBtn').addEventListener('click',function(){if(!S.owner&&S.canTry){openLogin();return}if(S.pick&&S.owner&&window.LGC_API_URL&&!window.claude){adminKey='';S.owner=false;S.pick=false;S.picked=[];S.editId='';S.canTry=location.hash==='#admin';try{localStorage.removeItem('lgc-key')}catch(e){}renderAll();return}S.pick=!S.pick;S.picked=[];S.editId='';renderAll();if(S.profile)renderModal(true);if(S.pick&&!S.profile)$('toolbar').scrollIntoView({block:'start',behavior:'smooth'})});
 $('visitDate').value=S.date;$('visitDate').addEventListener('change',function(e){S.date=e.target.value});

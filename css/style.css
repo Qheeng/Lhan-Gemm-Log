@@ -179,3 +179,5 @@ html,body{overscroll-behavior-y:contain}
 .ptr .spin{animation:none;border-top-color:#1f6fe5}
 .ptr.go .spin{animation:sp .8s linear infinite}
 .ptr.anim{transition:transform .2s,opacity .2s}
+
+.rank.zero{opacity:.6}
