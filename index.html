@@ -114,16 +114,21 @@
 
 <div class="overlay" id="overlay" hidden>
 <div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1">
-<div class="mhead">
-<div id="mImg" style="flex:none"></div>
-<div class="t"><h2 id="mName"></h2><div class="muted" id="mLine" style="font-size:15px"></div></div>
-<button type="button" class="round" id="mClose" style="align-self:flex-start;flex:none">×</button>
+<div class="tktop">
+<button type="button" class="round" id="mClose">×</button>
+<div class="kick">LHAN GEMM CAFÉ · ADMIT ONE</div>
+<div id="mImg"></div>
+<h2 id="mName"></h2>
 </div>
+<div class="perf"></div>
 <div class="mbody" id="mBody">
-<div class="info" id="mInfo"></div>
+<div class="rows" id="mInfo"></div>
+<div class="stub"><div class="sl"><small>VISITS</small><div class="no" id="mLine"></div><div class="shr"><button type="button" class="pill sharebtn" id="shareBtn" data-i="share"></button><button type="button" class="pill sharebtn" id="copyBtn" data-i="copyLink"></button></div></div><div class="qr" id="mQr" role="img" aria-label="QR code"></div></div>
 <div id="mEdit" hidden style="display:flex;flex-direction:column;gap:10px">
 <div class="field"><label for="fBirth"><small data-i="birthday"></small></label><input id="fBirth" type="text" maxlength="60"></div>
 <div class="field"><label for="fGuard"><small data-i="guardian"></small></label><input id="fGuard" type="text" maxlength="80"></div>
+<div class="field"><label for="fDebut"><small data-i="debut"></small></label><input id="fDebut" type="text" maxlength="60" placeholder="2026-06-11"></div>
+<div class="field"><label for="fFirst"><small data-i="firstJob"></small></label><input id="fFirst" type="text" maxlength="120"></div>
 <button type="button" class="pill blue" id="fSave" data-i="saveInfo" style="align-self:flex-start"></button>
 <button type="button" class="pill" id="fDel" hidden style="align-self:flex-start;border-color:#f3c6d6;color:#c93a70"></button>
 </div>
@@ -153,6 +158,8 @@
 </div>
 
 <script src="config.js"></script>
+<script src="js/qrcode.js" defer></script>
+<script src="js/sharecard.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

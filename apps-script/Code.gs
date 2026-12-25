@@ -21,7 +21,14 @@ function sheet_(name, headers) {
 function visitsSheet_() {
   return sheet_(VISITS, ['id', 'date', 'ids', 'at']);
 }
-function lhansSheet_() { return sheet_(LHANS, ['id', 'birthday', 'guardian']); }
+function lhansSheet_() {
+  var s = sheet_(LHANS, ['id', 'birthday', 'guardian', 'debut', 'first']);
+  if (s.getLastColumn() < 5) { // sheets made before debut/first existed
+    s.getRange(1, 4, 1, 2).setValues([['debut', 'first']]);
+    s.getRange(1, 4, s.getMaxRows(), 2).setNumberFormat('@');
+  }
+  return s;
+}
 function rosterSheet_() { return sheet_(ROSTER, ['id', 'name', 'color']); }
 
 function json_(obj) {
@@ -49,7 +56,7 @@ function all_() {
     });
   var l = lhansSheet_().getDataRange().getValues().slice(1)
     .filter(function (r) { return r[0]; })
-    .map(function (r) { return { id: Number(r[0]), birthday: text_(r[1]), guardian: text_(r[2]) }; });
+    .map(function (r) { return { id: Number(r[0]), birthday: text_(r[1]), guardian: text_(r[2]), debut: text_(r[3]), first: text_(r[4]) }; });
   var ro = rosterSheet_().getDataRange().getValues().slice(1)
     .filter(function (r) { return r[0]; })
     .map(function (r) { return { id: Number(r[0]), name: text_(r[1]), color: text_(r[2]) }; });
@@ -102,9 +109,9 @@ function doPost(e) {
       if (!(id >= 1 && id <= MAXID)) return json_({ ok: false, error: 'invalid' });
       var ls = lhansSheet_();
       var data = ls.getDataRange().getValues();
-      var row = [id, safe_(body.birthday, 60), safe_(body.guardian, 80)];
+      var row = [id, safe_(body.birthday, 60), safe_(body.guardian, 80), safe_(body.debut, 60), safe_(body.first, 120)];
       for (var j = 1; j < data.length; j++) {
-        if (Number(data[j][0]) === id) { ls.getRange(j + 1, 1, 1, 3).setValues([row]); return done_(); }
+        if (Number(data[j][0]) === id) { ls.getRange(j + 1, 1, 1, 5).setValues([row]); return done_(); }
       }
       ls.appendRow(row);
       return done_();
