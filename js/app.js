@@ -41,9 +41,9 @@ try{var sv=localStorage.getItem('lgc-lang');if(sv==='en'||sv==='th')S.lang=sv}ca
 S.csvVisits=[];S.apiVisits=[];S.csvInfo={};S.dbInfo={};S.csvRoster=[];S.apiRoster=[];S.editId='';
 var BUILTIN_N=NAMES.length,R={},IDS=[],NIDX={},PALETTE=['#8fd0ff','#ffb3cd','#ffe27a','#b7e5a0','#d1b8ff','#ffc999'];
 function okColor(c){c=String(c||'').trim();return /^#[0-9a-fA-F]{6}$/.test(c)?c:''}
-function rebuildRoster(){R={};NAMES.forEach(function(n,i){R[i+1]={id:i+1,name:n,color:COL[i],builtin:true}});
-S.csvRoster.forEach(function(x){R[x.id]={id:x.id,name:x.name,color:x.color,csv:true}});
-S.apiRoster.forEach(function(x){if(!R[x.id])R[x.id]={id:x.id,name:x.name,color:x.color}});
+function rebuildRoster(){R={};NAMES.forEach(function(n,i){R[i+1]={id:i+1,name:n.toUpperCase(),color:COL[i],builtin:true}});
+S.csvRoster.forEach(function(x){R[x.id]={id:x.id,name:x.name.toUpperCase(),color:x.color,csv:true}});
+S.apiRoster.forEach(function(x){if(!R[x.id])R[x.id]={id:x.id,name:x.name.toUpperCase(),color:x.color}});
 IDS=Object.keys(R).map(Number).sort(function(a,b){return a-b});NIDX={};IDS.forEach(function(id){NIDX[norm(R[id].name)]=id})}
 function nm(id){return R[id]?R[id].name:'?'}
 function cl(id){return R[id]?R[id].color:'#8aa4c8'}
