@@ -72,14 +72,14 @@
 <section class="card" id="topCard" style="background:#fff6cf">
 <h2 data-i="top"></h2>
 <div id="top" style="display:flex;flex-direction:column;gap:16px"></div>
-<button type="button" class="pill" id="topMore" hidden style="align-self:center;border-color:#e9d58a"></button>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="pill" id="topMore" hidden style="border-color:#e9d58a"></button><button type="button" class="pill" id="topUnborn" hidden style="border-color:#e9d58a"></button></div>
 </section>
 
 <div class="row">
 <section class="card">
 <div class="calhead">
 <button type="button" class="round" id="prevM">‹</button>
-<h2 id="calTitle"></h2>
+<div class="calmid"><h2 id="calTitle"></h2><button type="button" class="todaybtn" id="todayBtn" data-i="today" hidden></button></div>
 <button type="button" class="round" id="nextM">›</button>
 </div>
 <div class="cal" id="cal"></div>

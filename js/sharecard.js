@@ -45,9 +45,9 @@
     var X = 0, Y = 0, CW = W, CH = H;
     c.clearRect(0, 0, W, H); c.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in c) c.imageSmoothingQuality = 'high';
     // foil frame in the lhan's color, cream card inside
-    var fg = c.createLinearGradient(X, Y, X + CW, Y + CH); fg.addColorStop(0, '#ffe27a'); fg.addColorStop(.35, col); fg.addColorStop(.7, '#ff9ec7'); fg.addColorStop(1, '#8fd0ff');
+    var fg = c.createLinearGradient(X, Y, X + CW, Y + CH); fg.addColorStop(0, '#d5ecff'); fg.addColorStop(.5, col); fg.addColorStop(1, '#8fd0ff');
     c.fillStyle = fg; c.beginPath(); rrPath(c, X, Y, CW, CH, 54); c.fill();
-    c.fillStyle = '#fffaf0'; c.beginPath(); rrPath(c, X + 22, Y + 22, CW - 44, CH - 44, 36); c.fill();
+    c.fillStyle = '#f4f9ff'; c.beginPath(); rrPath(c, X + 22, Y + 22, CW - 44, CH - 44, 36); c.fill();
 
     // title bar
     c.textAlign = 'left'; c.fillStyle = NAVY; fitText(c, o.name, 520, 70, '600', FD, 36); c.fillText(o.name, X + 60, Y + 108);
