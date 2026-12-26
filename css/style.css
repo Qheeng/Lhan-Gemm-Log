@@ -446,3 +446,36 @@ html[data-theme="dark"] header{background:rgba(20,42,79,.86);box-shadow:0 4px 0 
 .navarr.l{left:8px}.navarr.r{right:8px}
 html[data-theme="dark"] .navarr{background:rgba(36,59,97,.94);border-color:#2f4a76;color:#e8f1ff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .navarr[hidden]{display:none}
+
+/* swiping between profiles */
+#mBody{touch-action:pan-y pinch-zoom}
+@keyframes swIn{from{opacity:0;transform:translateX(var(--sw,28px))}to{opacity:1;transform:none}}
+#modal .cardin.swr>*{--sw:34px;animation:swIn .24s ease-out}
+#modal .cardin.swl>*{--sw:-34px;animation:swIn .24s ease-out}
+@media(prefers-reduced-motion:reduce){#modal .cardin.swr>*,#modal .cardin.swl>*{animation:none}}
+
+/* official SNS links in the profile (follow list) */
+.socs{margin:12px 0 4px;border-radius:18px;background:#e9f3ff;border:1.5px solid #d3e6f8;padding:6px 18px}
+.socs[hidden]{display:none}
+.socs .st{font-size:11px;letter-spacing:.1em;font-weight:700;color:#4a6285;padding:8px 0 2px}
+.socs .sr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #dcebfb;color:#12305c;text-decoration:none;font-weight:700;font-size:14px}
+.socs .st+.sr{border-top:0}
+.socs .sr:after{content:'›';color:#8aa7c4;font-size:20px;line-height:1;margin-left:2px}
+.socs .sb{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.socs .sb svg{width:17px;height:17px;fill:currentColor}
+.socs .sb-instagram{background:linear-gradient(45deg,#fdc468,#f5576c 45%,#a34fd0 75%,#4f6bed)}
+.socs .sb-x,.socs .sb-tiktok{background:#111}
+.socs .sr em{font-style:normal;font-weight:500;color:#4a6285;font-size:12.5px;margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+html[data-theme="dark"] .socs{background:#1a2a44;border-color:#2b3f5e}
+html[data-theme="dark"] .socs .st,html[data-theme="dark"] .socs .sr em{color:#93a9c6}
+html[data-theme="dark"] .socs .sr{color:#e7f0fb;border-top-color:#2b3b52}
+html[data-theme="dark"] .socs .st+.sr{border-top:0}
+html[data-theme="dark"] .socs .sb-x,html[data-theme="dark"] .socs .sb-tiktok{background:#000;box-shadow:inset 0 0 0 1px #3a4a60}
+
+/* desktop: grab cursor on the profile (scrollbar stays hidden) */
+@media(hover:hover) and (pointer:fine){
+#mBody{cursor:grab}
+#mBody.drag{cursor:grabbing;user-select:none}
+#mBody a,#mBody button{cursor:pointer}
+}

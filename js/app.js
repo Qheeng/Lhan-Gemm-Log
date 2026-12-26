@@ -4,7 +4,7 @@ var NAMES=['King Man','Babii','Polcasan','Mr. SaturnWorld','PaoDy','PermPoon','T
 var COL=['#df3e44','#4aa83a','#1368a9','#825b32','#e8567c','#2fa9a4','#f2622e','#d9a800','#8862af','#e1490a','#e56a9e','#4a9fd0','#6597cc','#373739','#d54c56','#c9b400','#633693','#8073c2','#d9b000','#c98548','#542e1b','#473425','#6aa84f','#43becd','#f27241','#c09f90','#e0607a','#5aa86a','#3d7abb','#4aa0dc','#e0508f','#835f3f','#2aa9e0','#ad322d','#716b75'];
 var TH={bdBtn:'🎂 วันเกิด',bdTitle:'วันเกิดหลาน',back:'กลับ',backTo:'กลับไป {n}',bdSoon:'ใกล้ถึง',bdArrL:'เลื่อนไปทางซ้าย',bdArrR:'เลื่อนไปทางขวา',bdNext:'วันเกิดถัดไปอีก',bdUnit:'วัน',bdThen:'ต่อไป',bdYear:'ทั้งปี',bdEmptyMon:'เดือนนี้ไม่มีวันเกิด',bdToday:'วันนี้วันเกิด!',bdTomorrow:'พรุ่งนี้',bdIn:'อีก {n} วัน',bdAge:'ครบ {n} ปี',bdBorn:'เกิด',bdNone:'ยังไม่มีข้อมูลวันเกิด',bdClose:'ปิด',langAria:'เปลี่ยนภาษา (ไทย / English)',themeDark:'เปลี่ยนเป็นโหมดมืด',themeLight:'เปลี่ยนเป็นโหมดสว่าง',langBtn:'EN',title:'สมุดบันทึกคาเฟ่หลานเจม',sub:'นับทุกครั้งที่หลานๆ มาคาเฟ่ ใครมาบ่อยที่สุด วันไหนมีใครมาบ้าง ดูได้ในที่เดียว',
 logTitle:'บันทึกการมาคาเฟ่',logHint:'เลือกวันที่ แล้วแตะหลานที่มาในวันนั้นด้านล่าง เลือกได้หลายคน',date:'วันที่',save:'บันทึก',clear:'ล้างที่เลือก',
-top:'อันดับหลานที่มาบ่อยที่สุด',recent:'การมาล่าสุด',all:'หลานๆ ทั้ง 35 คน',birthday:'วันเกิด',debut:'วันคลอด',firstJob:'งานแรก',guardian:'ผู้ปกครอง',unset:'ยังไม่ระบุ',
+top:'อันดับหลานที่มาบ่อยที่สุด',recent:'การมาล่าสุด',all:'หลานๆ ทั้ง 35 คน',birthday:'วันเกิด',debut:'วันคลอด',firstJob:'งานแรก',guardian:'ผู้ปกครอง',follow:'FOLLOW · ติดตามหลาน',unset:'ยังไม่ระบุ',
 hist:'ประวัติการมาคาเฟ่',saveInfo:'บันทึกข้อมูล',admin:'โหมดแอดมิน',adminOff:'ออกจากโหมดแอดมิน',loading:'กำลังโหลดข้อมูล…',
 slow:'ยังติดต่อฐานข้อมูลไม่ได้ ข้อมูลที่เห็นอาจไม่ล่าสุด',nodb:'หน้านี้ต้องเข้าสู่ระบบ Claude ก่อนจึงจะดูข้อมูลได้',noData:'ยังไม่มีการบันทึกการมาคาเฟ่',
 noRecent:'ยังไม่มีรายการ',dayHint:'แตะวันที่ที่มีจุดสีหรือสัญลักษณ์ เพื่อดูว่าหลานคนไหนมา หรือมีอะไรพิเศษ',bdayLbl:'วันเกิด',debutLbl:'วันคลอด',cafeOpen:'วันเปิดคาเฟ่',came:'หลานที่มา',today:'วันนี้',prev:'เดือนก่อนหน้า',next:'เดือนถัดไป',close:'ปิด',
@@ -13,7 +13,7 @@ saved:'บันทึกแล้ว',cancelEdit:'ยกเลิกการ�
 solo:'มาคนเดียว',withTxt:'มากับ',noVisit:'ยังไม่เคยบันทึกการมา',lastVisit:'ล่าสุด '};
 var EN={bdBtn:'🎂 Birthdays',bdTitle:'Lhan birthdays',back:'Back',backTo:'Back to {n}',bdSoon:'Coming up',bdArrL:'Scroll left',bdArrR:'Scroll right',bdNext:'Next birthday in',bdUnit:'days',bdThen:'Coming up',bdYear:'All year',bdEmptyMon:'No birthdays this month',bdToday:'Birthday today!',bdTomorrow:'Tomorrow',bdIn:'In {n} days',bdAge:'Turns {n}',bdBorn:'Born',bdNone:'No birthdays recorded yet',bdClose:'Close',langAria:'Change language (ไทย / English)',themeDark:'Switch to dark mode',themeLight:'Switch to light mode',langBtn:'ไทย',title:'Lhan Gemm Café Log',sub:'Every time a lhan visits the café, counted. See who comes most and who showed up on which day.',
 logTitle:'Log a café visit',logHint:'Pick a date, then tap every lhan who came that day below.',date:'Date',save:'Save',clear:'Clear picks',
-top:'Most frequent visitors',recent:'Latest visits',all:'All 35 lhans',birthday:'Birthday',debut:'Debut day',firstJob:'First event',guardian:'Guardian',unset:'Not set yet',
+top:'Most frequent visitors',recent:'Latest visits',all:'All 35 lhans',birthday:'Birthday',debut:'Debut day',firstJob:'First event',guardian:'Guardian',follow:'FOLLOW',unset:'Not set yet',
 hist:'Café visit history',saveInfo:'Save info',admin:'Admin mode',adminOff:'Exit admin mode',loading:'Loading data…',
 slow:"Can't reach the database yet. What you see may be out of date.",nodb:'Sign in to Claude to see the data on this page.',noData:'No café visits logged yet',
 noRecent:'Nothing yet',dayHint:'Tap a day with colored dots or a symbol to see who came, or what is special.',bdayLbl:'Birthday',debutLbl:'Debut day',cafeOpen:'Café opening day',came:'Lhans who came',today:'Today',prev:'Previous month',next:'Next month',close:'Close',
@@ -38,7 +38,7 @@ e.addEventListener('error',function(){var f=h('span',{'data-lid':id,title:name,r
 var now=new Date();
 var S={lang:'th',owner:false,pick:false,visits:[],info:{},picked:[],date:ymd(now),calY:now.getFullYear(),calM:now.getMonth(),selDay:'',profile:0,loaded:false,dbOk:null,slow:false,delArm:''};
 try{var sv=localStorage.getItem('lgc-lang');if(sv==='en'||sv==='th')S.lang=sv}catch(e){}
-S.csvVisits=[];S.apiVisits=[];S.csvInfo={};S.dbInfo={};S.csvRoster=[];S.apiRoster=[];S.order=[];S.showUnborn=false;S.editId='';
+S.csvVisits=[];S.apiVisits=[];S.csvInfo={};S.social={};S.dbInfo={};S.csvRoster=[];S.apiRoster=[];S.order=[];S.showUnborn=false;S.editId='';
 var BUILTIN_N=NAMES.length,R={},IDS=[],NIDX={},POS={},SLUG={},BYSLUG={},PALETTE=['#8fd0ff','#ffb3cd','#ffe27a','#b7e5a0','#d1b8ff','#ffc999'];
 function okColor(c){c=String(c||'').trim();return /^#[0-9a-fA-F]{6}$/.test(c)?c:''}
 function rebuildRoster(){R={};NAMES.forEach(function(n,i){R[i+1]={id:i+1,name:n.toUpperCase(),color:COL[i],builtin:true}});
@@ -72,12 +72,19 @@ async function loadCsv(path){try{var r=await fetch(path+'?t='+Date.now());if(!r.
 async function loadCsvData(){
 var ro=await loadCsv('data/roster.csv');
 S.csvRoster=ro.map(function(r,i){var id=+String(r[0]||'').trim(),name=String(r[1]||'').trim().slice(0,40);if(!(id>BUILTIN_N&&id<=9999&&id%1===0)||!name){if(r.join('').trim())console.warn('roster.csv: skipped row '+(i+2)+' (id must be '+(BUILTIN_N+1)+' or more)');return null}return {id:id,name:name,color:okColor(r[2])||PALETTE[id%PALETTE.length]}}).filter(Boolean);rebuildRoster();
-var v=await loadCsv('data/visits.csv'),l=await loadCsv('data/lhans.csv'),od=await loadCsv('data/order.csv');
+var v=await loadCsv('data/visits.csv'),l=await loadCsv('data/lhans.csv'),od=await loadCsv('data/order.csv'),so=await loadCsv('data/social.csv').catch(function(){return[]});
+S.social={};so.forEach(function(r){var id=lhanId(r[0]||'');if(!id)return;S.social[id]={instagram:socUrl('instagram',r[1]),x:socUrl('x',r[2]),tiktok:socUrl('tiktok',r[3])}});
 S.order=od.map(function(r){return norm(r[0]||'')}).filter(Boolean);
 S.csvVisits=v.map(function(r,i){var date=fixDate(r[0]||''),ids=[];String(r[1]||'').split(/[;|]/).forEach(function(n){var id=lhanId(n);if(id&&ids.indexOf(id)<0)ids.push(id);else if(n.trim()&&!id)console.warn('visits.csv: unknown lhan "'+n.trim()+'" on row '+(i+2))});
 if(!date||!ids.length){if(r.join('').trim())console.warn('visits.csv: skipped row '+(i+2));return null}return {id:'csv'+i,date:date,ids:ids,at:0,csv:true}}).filter(Boolean);
 var info={};l.forEach(function(r,i){var id=lhanId(r[0]||'');if(!id){if(r.join('').trim())console.warn('lhans.csv: unknown lhan on row '+(i+2));return}info[id]={birthday:String(r[1]||'').trim().slice(0,60),guardian:String(r[2]||'').trim().slice(0,80),debut:String(r[3]||'').trim().slice(0,60),first:String(r[4]||'').trim().slice(0,120),firstEn:String(r[5]||'').trim().slice(0,120)}});
 S.csvInfo=info;mergeData()}
+// official accounts: a handle (@name) or a full URL on the right site; anything else is dropped
+function socUrl(k,v){v=String(v||'').trim();if(!v)return '';var H={instagram:'https://www.instagram.com/',x:'https://x.com/',tiktok:'https://www.tiktok.com/@'},D={instagram:/^https:\/\/(www\.)?instagram\.com\//,x:/^https:\/\/(www\.)?(x|twitter)\.com\//,tiktok:/^https:\/\/(www\.)?tiktok\.com\//};if(/^https?:/i.test(v))return D[k].test(v)?v.slice(0,200):'';v=v.replace(/^@/,'');return /^[A-Za-z0-9._]{1,40}$/.test(v)?H[k]+v:''}
+var SOCN={instagram:'Instagram',x:'X',tiktok:'TikTok'},SOCI={instagram:'M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.5 6a1 1 0 110 2 1 1 0 010-2z',x:'M17.7 3h3.1l-6.8 7.7L22 21h-6.3l-4.9-6.4L5.1 21H2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.3 4.7H5.5z',tiktok:'M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9a6.2 6.2 0 106.2 6.2V8.7a7.5 7.5 0 004.2 1.3V6.8a4.3 4.3 0 01-4.2-4.8z'};
+// the lhan's official accounts that are filled in: [{k,url,handle:'@name'}]
+function socList(id){var d=S.social[id]||{};return ['instagram','x','tiktok'].filter(function(k){return d[k]}).map(function(k){var seg=d[k].replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop().replace(/^@/,'');return {k:k,url:d[k],handle:'@'+seg}})}
+function socIcon(k){var n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg');v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');var p=document.createElementNS(n,'path');p.setAttribute('d',SOCI[k]);v.appendChild(p);return v}
 function T(){return S.lang==='th'?TH:EN}
 function MS(){return S.lang==='th'?MSTH:MSEN}
 function fmt(d){var y=+d.slice(0,4),m=+d.slice(5,7)-1,dd=+d.slice(8,10);return S.lang==='th'?dd+' '+MS()[m]+' '+y:MS()[m]+' '+dd+', '+y}
@@ -179,6 +186,7 @@ var inf=S.info[id]||{},info=$('mInfo');info.textContent='';
 var edit=S.owner;$('mEdit').hidden=!edit;info.hidden=edit;var rr=R[id];$('fDel').hidden=!(edit&&rr&&!rr.builtin&&!rr.csv);updateFDel();
 [['birthday',inf.birthday,0],['debut',inf.debut,0],['guardian',inf.guardian,0],['firstJob',fst(inf),1]].forEach(function(p){var v=p[1]?(/^\d{4}-\d{1,2}-\d{1,2}$/.test(p[1])?fmt(fixDate(p[1])):p[1]):'';info.appendChild(p[2]?h('div',{class:'dl2'},[h('small',{text:t[p[0]]}),h('b',{text:v||t.unset})]):h('div',{class:'dl'},[h('small',{text:t[p[0]]}),h('i'),h('b',{text:v||t.unset})]))});
 if(full&&edit){$('fBirth').value=inf.birthday||'';$('fGuard').value=inf.guardian||'';$('fDebut').value=inf.debut||'';$('fFirst').value=inf.first||''}
+var sc=$('mSocial'),sl=socList(id);sc.textContent='';sc.hidden=!sl.length;if(sl.length){sc.appendChild(h('div',{class:'st',text:t.follow}));sl.forEach(function(x){var a=h('a',{class:'sr',href:x.url,target:'_blank',rel:'noopener noreferrer'},[h('i',{class:'sb sb-'+x.k},[socIcon(x.k)]),h('span',{class:'sn',text:SOCN[x.k]}),h('em',{text:x.handle})]);sc.appendChild(a)})}
 $('mLast').textContent=st.last[id]?t.lastVisit+fmt(st.last[id]):t.noVisit;
 var wa=st.idWd[id]||[0,0,0,0,0,0,0],tp=topDays(wa),wb=$('mWd');wb.textContent='';$('mWdBox').hidden=!tp;
 if(tp){[1,2,3,4,5,6,0].forEach(function(i){wb.appendChild(h('div',{class:tp.days.indexOf(i)>=0?'top':''},[h('span',{text:String(wa[i])}),h('div',{class:'bar',style:'height:'+Math.max(4,Math.round(wa[i]/tp.max*52))+'px;background:'+WDC[i]}),h('span',{text:(S.lang==='th'?WDTH:WDEN)[i]})]))});
@@ -218,7 +226,9 @@ function closeProfile(){var was=S.profile;hideProfile();if(was)leaveAll()}
 // previous / next lhan in the same order as the grid
 // opened from the ranking -> ranking order, from the birthday page -> birthday order, otherwise the grid order; no wrap-around, so #1 has no "previous"
 function navIds(){return S.navList&&S.navList.indexOf(S.profile)>=0?S.navList:IDS}
-function stepProfile(dir){var l=navIds(),i=l.indexOf(S.profile),n=i+dir;if(i<0||n<0||n>=l.length)return;openProfile(l[n])}
+function stepProfile(dir){var l=navIds(),i=l.indexOf(S.profile),n=i+dir;if(i<0||n<0||n>=l.length)return;openProfile(l[n]);swapAnim(dir)}
+// the new profile slides in from the side you swiped toward
+function swapAnim(dir){var c=document.querySelector('#modal .cardin');if(!c)return;c.classList.remove('swr','swl');void c.offsetWidth;c.classList.add(dir>0?'swr':'swl');setTimeout(function(){c.classList.remove('swr','swl')},320)}
 function navArrows(){var l=navIds(),i=l.indexOf(S.profile);$('mPrev').hidden=i<=0;$('mNext').hidden=i<0||i>=l.length-1}
 // ---- birthday page: next birthday up top, then the whole year by month ----
 function bdList(){var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),out=[];
@@ -284,10 +294,10 @@ try{if(document.fonts&&document.fonts.load){await Promise.all([document.fonts.lo
 var photo=await loadPhoto(id),q=null;
 if(window.qrcode){try{var g=window.qrcode(0,'L');g.addData(url);g.make();q={n:g.getModuleCount(),dark:function(r,k){return g.isDark(r,k)}}}catch(e){}}
 function dv(v){return v?(/^\d{4}-\d{1,2}-\d{1,2}$/.test(v)?fmt(fixDate(v)):v):t.unset}
-var sz=window.drawShareCard.size(),cv=document.createElement('canvas');var K=1.5;cv.width=Math.round(sz[0]*K);cv.height=Math.round(sz[1]*K);var cx=cv.getContext('2d');cx.scale(K,K);
+var socs=socList(id),so={socials:socs,socLayout:'tall'},sz=window.drawShareCard.size(so),cv=document.createElement('canvas');var K=1.5;cv.width=Math.round(sz[0]*K);cv.height=Math.round(sz[1]*K);var cx=cv.getContext('2d');cx.scale(K,K);
 window.drawShareCard(cx,{rank:c?st.rank[id]:0,name:nm(id),color:cl(id),initial:initial(nm(id)),photo:photo,
 fields:[{label:t.birthday,value:dv(inf.birthday)},{label:t.debut,value:dv(inf.debut)},{label:t.guardian,value:inf.guardian||t.unset},{label:t.firstJob,value:fst(inf)||t.unset}],
-visits:(S.lang==='th'?c+' ครั้ง':c+(c===1?' visit':' visits'))+(c?' · #'+st.rank[id]:''),host:location.host,qr:q});
+socials:socs,socLayout:'tall',visits:(S.lang==='th'?c+' ครั้ง':c+(c===1?' visit':' visits'))+(c?' · #'+st.rank[id]:''),host:location.host,qr:q});
 return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/png')})}
 async function cardFile(){var id=S.profile,t=T(),blob;if(!id)return null;
 try{blob=await busy(t.making,function(){return makeShareCard(id)})}catch(e){toast(t.imgFail);return null}
@@ -355,6 +365,20 @@ $('dlBtn').addEventListener('click',downloadCard);
 $('copyBtn').addEventListener('click',copyProfileLink);
 window.addEventListener('popstate',function(){S.leaving=false;openFromHash(true)});
 window.addEventListener('hashchange',function(){openFromHash(true)});
+// swipe sideways on the profile (phones): left = next, right = previous; ignores mostly-vertical drags and form fields
+(function(){var x0=0,y0=0,t0=0,on=false,box=$('modal');
+box.addEventListener('touchstart',function(e){var t=e.touches[0];if(!t||e.touches.length>1){on=false;return}var tg=e.target;on=!(tg.closest&&tg.closest('input,textarea,select,.qr'));x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+box.addEventListener('touchend',function(e){if(!on)return;on=false;var t=e.changedTouches[0];if(!t||Date.now()-t0>700)return;var dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.6)stepProfile(dx<0?1:-1)},{passive:true});
+box.addEventListener('touchcancel',function(){on=false},{passive:true})})();
+// desktop: wheel anywhere on the card (incl. the title bar) scrolls the profile, and a mouse can drag it like a touch screen
+(function(){var box=$('modal'),bd=$('mBody');
+box.addEventListener('wheel',function(e){if(bd.contains(e.target)||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;bd.scrollTop+=e.deltaY;e.preventDefault()},{passive:false});
+var dn=false,moved=false,sy=0,st0=0;
+bd.addEventListener('mousedown',function(e){if(e.button!==0||e.target.closest('input,textarea,select,.qr'))return;dn=true;moved=false;sy=e.clientY;st0=bd.scrollTop});
+window.addEventListener('mousemove',function(e){if(!dn)return;var dy=e.clientY-sy;if(!moved&&Math.abs(dy)<6)return;moved=true;bd.classList.add('drag');bd.scrollTop=st0-dy;e.preventDefault()});
+window.addEventListener('mouseup',function(){if(!dn)return;dn=false;bd.classList.remove('drag')});
+bd.addEventListener('dragstart',function(e){e.preventDefault()});
+bd.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)})();
 $('mPrev').addEventListener('click',function(){stepProfile(-1)});$('mNext').addEventListener('click',function(){stepProfile(1)});
 $('bdBtn').addEventListener('click',function(){openBd()});$('mBack').addEventListener('click',bdBack);$('bdClose').addEventListener('click',closeBd);
 $('bdTabSoon').addEventListener('click',function(){S.bdTab='soon';renderBd();$('bdBody').scrollTop=0});$('bdTabYear').addEventListener('click',function(){S.bdTab='year';renderBd();$('bdBody').scrollTop=0});
