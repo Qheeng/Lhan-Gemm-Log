@@ -20,16 +20,33 @@
 <div class="bush" aria-hidden="true" style="left:3%;bottom:70px;width:70px;height:90px"></div>
 <div class="bush" aria-hidden="true" style="right:4%;bottom:80px;width:90px;height:110px"></div>
 
+<nav id="tabbar" aria-label="Menu"></nav>
 <div class="wrap">
 <header>
 <div class="brand"><img src="img/logo.png?v=2" alt="Gemm House"><span>Lhan Gemm Café Log</span></div>
 <div class="btns">
+<button type="button" class="pill" id="homeBtn"></button>
+<button type="button" class="pill" id="schBtn"></button>
 <button type="button" class="pill" id="bdBtn"></button>
 <button type="button" class="langseg" id="langBtn" data-lang="th"><span>ไทย</span><span>EN</span></button>
 <button type="button" class="pill ic" id="themeBtn"><svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a.7.7 0 0 0-.9-.9 10 10 0 1 0 12.7 12.7.7.7 0 0 0-.9-.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
 </div>
 <button type="button" class="pill" id="adminBtn" hidden></button>
 </header>
+<div class="overlay pagev" id="bdOverlay" hidden>
+<div class="modal bdm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="bdTitle">
+<div class="bdhead"><h2 id="bdTitle"></h2><button type="button" class="round" id="bdClose">×</button></div>
+<div class="bdtabs" role="tablist"><button type="button" id="bdTabSoon" role="tab"></button><button type="button" id="bdTabYear" role="tab"></button></div>
+<div class="bdbody" id="bdBody"></div>
+</div>
+</div>
+<div class="overlay pagev" id="schOverlay" hidden>
+<div class="modal bdm schm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="schTitle">
+<div class="bdhead"><h2 id="schTitle"></h2><button type="button" class="pill sadd" id="schAdd" hidden></button><button type="button" class="round" id="schClose">×</button></div>
+<div class="bdtabs t3" role="tablist"><button type="button" id="schTabWeek" role="tab"></button><button type="button" id="schTabMonth" role="tab"></button><button type="button" id="schTabLhan" role="tab"></button><button type="button" id="schTabManage" role="tab" hidden></button></div>
+<div class="bdbody" id="schBody"></div>
+</div>
+</div>
 
 <section class="hero">
 <div class="deco" aria-hidden="true">
@@ -160,11 +177,30 @@
 </div>
 </form>
 </div>
-<div class="overlay" id="bdOverlay" hidden>
-<div class="modal bdm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="bdTitle">
-<div class="bdhead"><h2 id="bdTitle"></h2><button type="button" class="round" id="bdClose">×</button></div>
-<div class="bdtabs" role="tablist"><button type="button" id="bdTabSoon" role="tab"></button><button type="button" id="bdTabYear" role="tab"></button></div>
-<div class="bdbody" id="bdBody"></div>
+<div class="overlay" id="seOverlay" hidden>
+<div class="modal bdm sem" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="seTitle">
+<div class="bdhead"><h2 id="seTitle"></h2><button type="button" class="round" id="seClose">×</button></div>
+<div class="bdtabs" role="tablist"><button type="button" id="seTabForm" role="tab"></button><button type="button" id="seTabPaste" role="tab"></button></div>
+<div class="bdbody" id="seBody">
+<div id="sePForm">
+<div class="sef2"><label><span id="lDate"></span><input type="date" id="sfDate"></label><label><span id="lTime"></span><input type="time" id="sfTime"></label></div>
+<label><span id="lTitle"></span><input type="text" id="sfTitle" maxlength="120" autocomplete="off"></label>
+<label><span id="lPlace"></span><input type="text" id="sfPlace" maxlength="120" autocomplete="off"></label>
+<div class="selb"><span id="lLhan"></span><div class="sepick" id="sfPick"></div></div>
+<label><span id="lWith"></span><input type="text" id="sfWith" maxlength="120" autocomplete="off"></label>
+<div class="selb"><span id="lFlags"></span><div class="seflags" id="sfFlags"></div></div>
+<div class="sepv" id="sfPrev"></div>
+<div class="seact"><button type="button" class="pill" id="sfClear"></button><button type="button" class="pill pri" id="sfSave"></button></div>
+<button type="button" class="sedel" id="sfDel" hidden></button>
+</div>
+<div id="sePPaste" hidden>
+<p class="sehint" id="spHint"></p>
+<textarea id="spText" spellcheck="false"></textarea>
+<div class="seact"><button type="button" class="pill pri" id="spRead"></button></div>
+<div id="spRows"></div>
+<button type="button" class="pill pri spsave" id="spSave" hidden></button>
+</div>
+</div>
 </div>
 </div>
 <div class="busy" id="busy" hidden role="alert" aria-live="assertive"><div class="busybox"><i class="spin"></i><span id="busyTxt"></span></div></div>

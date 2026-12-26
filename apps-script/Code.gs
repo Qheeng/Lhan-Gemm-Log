@@ -5,6 +5,7 @@
 var VISITS = 'visits';
 var LHANS = 'lhans';
 var ROSTER = 'roster';
+var SCHEDULE = 'schedule'; // events: id, date, time, title, place, ids, with, flags
 var BUILTIN = 35; // the 35 original lhans live in the web page; new ones get ids from 36
 var MAXID = 9999;
 
@@ -29,6 +30,7 @@ function lhansSheet_() {
   }
   return s;
 }
+function scheduleSheet_() { return sheet_(SCHEDULE, ['id', 'date', 'time', 'title', 'place', 'ids', 'with', 'flags']); }
 function rosterSheet_() { return sheet_(ROSTER, ['id', 'name', 'color']); }
 
 function json_(obj) {
@@ -60,7 +62,18 @@ function all_() {
   var ro = rosterSheet_().getDataRange().getValues().slice(1)
     .filter(function (r) { return r[0]; })
     .map(function (r) { return { id: Number(r[0]), name: text_(r[1]), color: text_(r[2]) }; });
-  return { visits: v, lhans: l, roster: ro };
+  var sc = scheduleSheet_().getDataRange().getValues().slice(1)
+    .filter(function (r) { return r[0]; })
+    .map(function (r) {
+      var f = text_(r[7]).split(',');
+      return {
+        id: text_(r[0]), date: text_(r[1]), time: text_(r[2]), title: text_(r[3]), place: text_(r[4]),
+        ids: text_(r[5]).split(',').map(Number).filter(function (n) { return n >= 1 && n <= MAXID; }),
+        with: text_(r[6]),
+        live: f.indexOf('live') >= 0, closed: f.indexOf('closed') >= 0, updated: f.indexOf('updated') >= 0, cancelled: f.indexOf('cancelled') >= 0
+      };
+    });
+  return { visits: v, lhans: l, roster: ro, schedule: sc };
 }
 
 // Writes answer with the fresh data so the page does not need a second request.
@@ -136,6 +149,42 @@ function doPost(e) {
       var rr = ds.getDataRange().getValues();
       for (var k = rr.length - 1; k >= 1; k--) {
         if (Number(rr[k][0]) === lid) { ds.deleteRow(k + 1); break; }
+      }
+      return done_();
+    }
+
+    if (body.action === 'addEvent' || body.action === 'setEvent') {
+      var ev = body.ev || {};
+      var edate = String(ev.date || ''), etitle = safe_(ev.title, 120);
+      var eids = (ev.ids || []).map(Number).filter(function (n) { return n >= 1 && n <= MAXID && n % 1 === 0; });
+      var etime = String(ev.time || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(edate) || !etitle || !eids.length || (etime && !/^\d{1,2}:\d{2}$/.test(etime))) return json_({ ok: false, error: 'invalid' });
+      var fl = [];
+      if (ev.live) fl.push('live'); if (ev.closed) fl.push('closed'); if (ev.updated) fl.push('updated'); if (ev.cancelled) fl.push('cancelled');
+      var erow = [null, edate, etime, etitle, safe_(ev.place, 120), eids.join(','), safe_(ev.with, 120), fl.join(',')];
+      var ss = scheduleSheet_();
+      if (body.action === 'setEvent') {
+        var sd = ss.getDataRange().getValues();
+        for (var q = 1; q < sd.length; q++) {
+          if (text_(sd[q][0]) === String(body.id)) {
+            erow[0] = text_(sd[q][0]);
+            ss.getRange(q + 1, 1, 1, 8).setNumberFormat('@').setValues([erow]);
+            return done_();
+          }
+        }
+        return json_({ ok: false, error: 'not_found' });
+      }
+      erow[0] = Utilities.getUuid().slice(0, 8);
+      var er = ss.getLastRow() + 1;
+      ss.getRange(er, 1, 1, 8).setNumberFormat('@').setValues([erow]);
+      return done_();
+    }
+
+    if (body.action === 'deleteEvent') {
+      var ds2 = scheduleSheet_();
+      var dr = ds2.getDataRange().getValues();
+      for (var w = dr.length - 1; w >= 1; w--) {
+        if (text_(dr[w][0]) === String(body.id)) { ds2.deleteRow(w + 1); break; }
       }
       return done_();
     }
