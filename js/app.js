@@ -114,8 +114,8 @@ s.textContent=m;s.hidden=!m}
 // not born yet = no debut date, or a debut date still in the future (and no visits recorded)
 function unborn(id,st){if(st.count[id])return false;var d=fixDate((S.info[id]||{}).debut||'');var n=new Date();return !d||d>n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())}
 // the lhans shown in the ranking, in ranking order (also the order the profile arrows follow when opened from it)
-// lhans not born yet (no debut day, no visits) are left out of the public grid; the owner still sees them
-function gridHide(id,st){return !S.owner&&unborn(id,st||stats())}
+// lhans not born yet (no debut day, no visits) are left out of the grid and ranking; only the owner can bring them back with the toggle button
+function gridHide(id,st){return !(S.owner&&S.showUnborn)&&unborn(id,st||stats())}
 function gridIds(){var st=stats();return IDS.filter(function(id){return !gridHide(id,st)})}
 function rankIds(st){return (S.owner&&S.showUnborn)?st.order:st.order.filter(function(id){return !unborn(id,st)})}
 function renderTop(){var st=stats(),box=$('top'),t=T();box.textContent='';
@@ -360,7 +360,7 @@ busyR=true;el.classList.add('anim','go');el.style.transform='translateY(14px)';e
 try{await loadCsvData();if(api&&api.refresh)await api.refresh();renderAll()}catch(e){toast(T().refreshFail)}
 busyR=false;pull=0;reset()},{passive:true});
 document.addEventListener('touchcancel',function(){if(on){on=false;reset()}},{passive:true})})();
-$('topUnborn').addEventListener('click',function(){S.showUnborn=!S.showUnborn;renderTop()});
+$('topUnborn').addEventListener('click',function(){S.showUnborn=!S.showUnborn;renderTop();renderGrid()});
 $('topMore').addEventListener('click',function(){S.topAll=!S.topAll;renderTop();if(!S.topAll){$('top').scrollTop=0;$('topCard').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('top').addEventListener('scroll',topFade,{passive:true});
 $('shareBtn').addEventListener('click',shareProfile);
