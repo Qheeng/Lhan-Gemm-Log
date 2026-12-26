@@ -672,3 +672,5 @@ html[data-theme="dark"] .evpick{color:#93a9c6}
 html[data-theme="dark"] .smore{border-color:#1a2a44;background:#27426e;color:#8cc4f5}
 
 .spposter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}.spposter .sehint{margin:0}
+
+.evtg div{color:#2f7ac4;word-break:break-word}html[data-theme="dark"] .evtg div{color:#8fc4ff}

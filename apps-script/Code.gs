@@ -30,7 +30,14 @@ function lhansSheet_() {
   }
   return s;
 }
-function scheduleSheet_() { return sheet_(SCHEDULE, ['id', 'date', 'time', 'title', 'place', 'ids', 'with', 'flags']); }
+function scheduleSheet_() {
+  var s = sheet_(SCHEDULE, ['id', 'date', 'time', 'title', 'place', 'ids', 'with', 'flags', 'tags']);
+  if (s.getLastColumn() < 9) { // sheets made before hashtags existed
+    s.getRange(1, 9).setValue('tags');
+    s.getRange(1, 9, s.getMaxRows(), 1).setNumberFormat('@');
+  }
+  return s;
+}
 function rosterSheet_() { return sheet_(ROSTER, ['id', 'name', 'color']); }
 
 function json_(obj) {
@@ -69,7 +76,7 @@ function all_() {
       return {
         id: text_(r[0]), date: text_(r[1]), time: text_(r[2]), title: text_(r[3]), place: text_(r[4]),
         ids: text_(r[5]).split(',').map(Number).filter(function (n) { return n >= 1 && n <= MAXID; }),
-        with: text_(r[6]),
+        with: text_(r[6]), tags: text_(r[8]),
         live: f.indexOf('live') >= 0, closed: f.indexOf('closed') >= 0, updated: f.indexOf('updated') >= 0, cancelled: f.indexOf('cancelled') >= 0
       };
     });
@@ -163,14 +170,14 @@ function doPost(e) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(edate) || !etitle || !eids.length || (etime && !/^\d{1,2}:\d{2}$/.test(etime))) return json_({ ok: false, error: 'invalid' });
       var fl = [];
       if (ev.live) fl.push('live'); if (ev.closed) fl.push('closed'); if (ev.updated) fl.push('updated'); if (ev.cancelled) fl.push('cancelled');
-      var erow = [null, edate, etime, etitle, safe_(ev.place, 120), eids.join(','), safe_(ev.with, 120), fl.join(',')];
+      var erow = [null, edate, etime, etitle, safe_(ev.place, 120), eids.join(','), safe_(ev.with, 120), fl.join(','), safe_(ev.tags, 200)];
       var ss = scheduleSheet_();
       if (body.action === 'setEvent') {
         var sd = ss.getDataRange().getValues();
         for (var q = 1; q < sd.length; q++) {
           if (text_(sd[q][0]) === String(body.id)) {
             erow[0] = text_(sd[q][0]);
-            ss.getRange(q + 1, 1, 1, 8).setNumberFormat('@').setValues([erow]);
+            ss.getRange(q + 1, 1, 1, 9).setNumberFormat('@').setValues([erow]);
             return done_();
           }
         }
@@ -178,7 +185,7 @@ function doPost(e) {
       }
       erow[0] = Utilities.getUuid().slice(0, 8);
       var er = ss.getLastRow() + 1;
-      ss.getRange(er, 1, 1, 8).setNumberFormat('@').setValues([erow]);
+      ss.getRange(er, 1, 1, 9).setNumberFormat('@').setValues([erow]);
       return done_();
     }
 
@@ -213,13 +220,14 @@ function readPoster_(body) {
   var prompt =
     'This is a GMMTV event poster (Thai/English). Today is ' + today + '. Extract every event on it.\n' +
     'Output ONLY lines, one per event, in exactly this format (no markdown, no explanation):\n' +
-    'D/M/YYYY HH:MM Event title @Place [Lhan; Lhan] with Artist, Artist\n' +
+    'D/M/YYYY HH:MM Event title @Place [Lhan; Lhan] with Artist, Artist #Tag #Tag\n' +
     '- Time is 24-hour (06:00 PM = 18:00). Omit the time if the poster has none.\n' +
     '- Keep the title and place in the poster language, as written, without the date/time, hashtags or footnotes.\n' +
     '- If the poster shows a LIVE badge with a channel (e.g. TikTok : Name), use that channel as the place, like @TikTok: Name.\n' +
     '- "Lhans" are the mascots (Anuban Lhan Gem). Put in [ ] only the people on the poster whose name matches this list, spelled exactly like the list: ' + names + '\n' +
     '- Every other person (actors, singers) goes after "with" separated by commas, using their name as printed.\n' +
-    '- Omit "@Place", "[ ]" or "with" when the poster has none. If the poster has no event, output NOTHING.';
+    '- Hashtags printed on the poster go at the very end of the line, each starting with # and separated by spaces, exactly as printed (Thai or English). Never put hashtags in the title.\n' +
+    '- Omit "@Place", "[ ]", "with" or hashtags when the poster has none. If the poster has no event, output NOTHING.';
   var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
@@ -236,4 +244,19 @@ function readPoster_(body) {
   if (code !== 200 || !out.content) return json_({ ok: false, error: 'ai_' + code });
   var text = out.content.filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n').trim();
   return json_({ ok: true, text: text });
+}
+
+/**
+ * Run this once from the Apps Script editor (select testClaude, press Run): it asks for the
+ * "connect to an external service" permission and checks that ANTHROPIC_KEY works. See the log.
+ */
+function testClaude() {
+  var apiKey = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_KEY');
+  if (!apiKey) { Logger.log('ANTHROPIC_KEY is not set in Script properties'); return; }
+  var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+    payload: JSON.stringify({ model: POSTER_MODEL, max_tokens: 20, messages: [{ role: 'user', content: 'Say OK' }] })
+  });
+  Logger.log(res.getResponseCode() + ' ' + res.getContentText().slice(0, 300));
 }
