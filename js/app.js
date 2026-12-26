@@ -501,9 +501,10 @@ function isoAdd(iso,n){var p=iso.split('-');return isoOf(new Date(+p[0],+p[1]-1,
 function isoDate(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function WDs(){return S.lang==='th'?WDTH:WDEN}
 function dayLabel(iso){var d=isoDate(iso),t=isoToday(),s=WDs()[d.getDay()]+' '+d.getDate()+' '+MS()[d.getMonth()];return iso===t?SL('today')+' · '+s:iso===isoAdd(t,1)?SL('tmr')+' · '+s:s}
-var EV_MS=80*60000;/* live ~1h + up to 20 min overrun */
+var EV_MS=60*60000;/* an event counts as on for 1 hour (also the length in the calendar file) */
 function evStart(e){var m=(e.time||'').match(/^(\d{2}):(\d{2})$/),p=e.date.split('-');return new Date(+p[0],+p[1]-1,+p[2],m?+m[1]:23,m?+m[2]:59)}
 function evState(e){if(e.cancelled)return 'cancel';var s=evStart(e).getTime(),n=Date.now();if(s+EV_MS<n)return 'done';if(s<=n)return 'now';return 'soon'}
+function nextEvs(list){var n=Date.now(),on=[],up=[];list.forEach(function(e){if(e.cancelled)return;var s=evStart(e).getTime();if(s+EV_MS<n)return;if(s<=n)on.push(e);else up.push(e)});var r=on.slice();if(up.length){var f=evStart(up[0]).getTime();up.forEach(function(e){if(evStart(e).getTime()-f<=3600000)r.push(e)})}return r.slice(0,4)}
 function nextEv(list){var n=Date.now();for(var i=0;i<list.length;i++){var e=list[i];if(!e.cancelled&&evStart(e).getTime()+EV_MS>=n)return e}return null}
 function countdown(e){var ms=evStart(e).getTime()-Date.now();if(ms<=0)return SL('nowOn');var m=Math.round(ms/60000),d=Math.floor(m/1440),hh=Math.floor((m%1440)/60),mm=m%60;return d>0?SL('inD',{d:d,h:hh}):hh>0?SL('inH',{h:hh,m:mm}):SL('inM',{m:Math.max(1,mm)})}
 function avEl(id){if(id<=BUILTIN_N)return h('img',{src:img(id),alt:nm(id),'data-lid':String(id),loading:'lazy'});var s=h('span',{class:'av0','data-lid':String(id),text:initial(nm(id))});s.style.background=cl(id);return s}
@@ -520,13 +521,14 @@ var cardProps={class:'sev'+(st==='done'||st==='cancel'?' done':'')+(st==='now'?'
 return h('div',cardProps,kids)}
 function dayHead(iso){return h('div',{class:'sday',text:dayLabel(iso)})}
 function evsOn(iso){return S.sch.filter(function(e){return e.date===iso})}
-function schNav(label,onPrev,onNext,pl,nl){var t=h('div',{class:'snav'},[h('button',{type:'button',class:'round',onclick:onPrev,'aria-label':pl,text:'‹'}),h('b',{text:label}),h('button',{type:'button',class:'round',onclick:onNext,'aria-label':nl,text:'›'})]);return t}
+function schNav(label,onPrev,onNext,pl,nl){var td=isoToday(),off=(S.schDay&&S.schDay!==td)||(S.schMon&&S.schMon!==td.slice(0,7)),tb=off?h('button',{type:'button',class:'stoday',text:SL('today')}):null;if(tb)tb.addEventListener('click',function(){S.schDay=td;S.schMon='';renderSch()});
+return h('div',{class:'snav'},[h('button',{type:'button',class:'round',onclick:onPrev,'aria-label':pl,text:'‹'}),h('b',{text:label}),tb,h('button',{type:'button',class:'round',onclick:onNext,'aria-label':nl,text:'›'})])}
 function renderSchWeek(box){var today=isoToday(),sel=S.schDay||today,d0=isoDate(sel),ws=isoAdd(sel,-d0.getDay()),
-nx=nextEv(S.sch);
+nxs=nextEvs(S.sch);
 box.appendChild(schNav(dayLabelShort(ws)+' – '+dayLabelShort(isoAdd(ws,6)),function(){S.schDay=isoAdd(sel,-7);renderSch()},function(){S.schDay=isoAdd(sel,7);renderSch()},SL('prevW'),SL('nextW')));
 var wk=h('div',{class:'swk'});for(var i=0;i<7;i++){(function(iso){var d=isoDate(iso),n=evsOn(iso).length,b=h('button',{type:'button',class:'swd'+(iso===sel?' on':'')+(iso===today?' td':'')},[h('span',{text:WDs()[d.getDay()]}),h('b',{text:String(d.getDate())}),n?h('i'):null]);b.addEventListener('click',function(){S.schDay=iso;renderSch()});wk.appendChild(b)})(isoAdd(ws,i))}
 box.appendChild(wk);
-if(nx){var hero=h('div',{class:'shero'},[h('div',{class:'sk',text:SL('next')}),h('div',{class:'scd',text:countdown(nx)}),h('div',{class:'stt',text:nx.title}),h('div',{class:'spl',text:(nx.date===today?'':dayLabelShort(nx.date)+' · ')+(nx.time||'')+(nx.place?' · 📍 '+nx.place:'')}),h('div',{class:'sav'},nx.ids.slice(0,6).map(avEl))]);box.appendChild(hero)}
+nxs.forEach(function(nx,i){box.appendChild(h('div',{class:'shero'},[i?null:h('div',{class:'sk',text:SL('next')}),h('div',{class:'scd',text:countdown(nx)}),h('div',{class:'stt',text:nx.title}),h('div',{class:'spl',text:(nx.date===today?'':dayLabelShort(nx.date)+' · ')+(nx.time||'')+(nx.place?' · 📍 '+nx.place:'')}),h('div',{class:'sav'},nx.ids.slice(0,6).map(avEl))]))});
 box.appendChild(dayHead(sel));var l=evsOn(sel);if(!l.length)box.appendChild(h('div',{class:'sempty',text:SL('noneDay')}));l.forEach(function(e){box.appendChild(evCard(e))})}
 function dayLabelShort(iso){var d=isoDate(iso);return d.getDate()+' '+MS()[d.getMonth()]}
 function renderSchMonth(box){var today=isoToday(),sel=S.schDay||today,mon=S.schMon||sel.slice(0,7),y=+mon.slice(0,4),m=+mon.slice(5,7)-1,first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
