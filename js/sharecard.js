@@ -61,14 +61,16 @@
       if (i) { c.strokeStyle = 'rgba(18,48,92,.1)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, cy); c.lineTo(x + w, cy); c.stroke(); }
     });
   }
+  // the three stat rows; an unset one (flagged hide) is left out
+  function rowsOf(o) { return ((o && o.fields) || []).slice(0, 3).filter(function (x) { return !x.hide; }); }
   // layout numbers: ah = art height, step = spacing of the 3 stat rows, soc = style of the accounts block
   function plan(o) {
-    var n = (o && o.socials && o.socials.length) || 0, st = n ? (o.socLayout || 'tall') : 'none';
+    var nr = rowsOf(o).length, n = (o && o.socials && o.socials.length) || 0, st = n ? (o.socLayout || 'tall') : 'none';
     var ah = 450, step = 84, bh = 0, foot = 150;
     if (st === 'tall') bh = 74 + n * 62 + 18;
     if (st === 'compact') { ah = 340; step = 74; bh = n * 58 + 26; }
     if (st === 'merged') { ah = 400; foot = 150 + n * 58 + 26; }
-    var y3 = 200 + ah + 62 + 3 * step, by = y3 + 146 + (st === 'tall' || st === 'compact' ? bh + 24 : 0);
+    var y3 = 200 + ah + 62 + nr * step, by = y3 + 146 + (st === 'tall' || st === 'compact' ? bh + 24 : 0);
     return { n: n, st: st, ah: ah, step: step, bh: bh, foot: foot, by: by, H: by + foot + 60 };
   }
 
@@ -100,14 +102,15 @@
 
     // stats
     var sy2 = ay + ah + 62; c.textAlign = 'left';
-    for (var k = 0; k < 3; k++) {
-      var yy = sy2 + k * P.step; c.fillStyle = MUTED; c.font = '700 28px ' + F; c.fillText(f[k].label, ax + 6, yy);
+    var rws = rowsOf(o);
+    for (var k = 0; k < rws.length; k++) {
+      var yy = sy2 + k * P.step; c.fillStyle = MUTED; c.font = '700 28px ' + F; c.fillText(rws[k].label, ax + 6, yy);
       c.strokeStyle = 'rgba(18,48,92,.25)'; c.lineWidth = 3; c.setLineDash([3, 9]);
-      var lw = c.measureText(f[k].label).width; c.font = '700 34px ' + F; var vw = c.measureText(lines(c, f[k].value, 560, 1)[0]).width;
+      var lw = c.measureText(rws[k].label).width; c.font = '700 34px ' + F; var vw = c.measureText(lines(c, rws[k].value, 560, 1)[0]).width;
       c.beginPath(); c.moveTo(ax + lw + 22, yy - 8); c.lineTo(ax + aw - 26 - vw, yy - 8); c.stroke(); c.setLineDash([]);
-      c.fillStyle = NAVY; c.textAlign = 'right'; c.fillText(lines(c, f[k].value, 560, 1)[0], ax + aw - 6, yy); c.textAlign = 'left';
+      c.fillStyle = NAVY; c.textAlign = 'right'; c.fillText(lines(c, rws[k].value, 560, 1)[0], ax + aw - 6, yy); c.textAlign = 'left';
     }
-    var y3 = sy2 + 3 * P.step; c.fillStyle = MUTED; c.font = '700 28px ' + F; c.fillText(f[3].label, ax + 6, y3);
+    var y3 = sy2 + rws.length * P.step; c.fillStyle = MUTED; c.font = '700 28px ' + F; c.fillText(f[3].label, ax + 6, y3);
     c.fillStyle = NAVY; c.font = '700 32px ' + F; lines(c, f[3].value, aw - 12, 2).forEach(function (ln, i) { c.fillText(ln, ax + 6, y3 + 44 + i * 40); });
 
     // footer: visits + QR
