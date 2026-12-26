@@ -98,6 +98,8 @@ function doPost(e) {
   try {
     if (body.action === 'check') return json_({ ok: true });
 
+    if (body.action === 'readPoster') return readPoster_(body);
+
     if (body.action === 'add') {
       var date = String(body.date || '');
       var ids = (body.ids || []).map(Number).filter(function (n) { return n >= 1 && n <= MAXID && n % 1 === 0; });
@@ -193,4 +195,45 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Read an event poster image with Claude and return paste-format lines (one event per line).
+ * Needs the script property ANTHROPIC_KEY (Project Settings > Script properties). Never put the key in code.
+ */
+var POSTER_MODEL = 'claude-sonnet-5-6';
+function readPoster_(body) {
+  var apiKey = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_KEY');
+  if (!apiKey) return json_({ ok: false, error: 'no_ai_key' });
+  var img = String(body.image || '');
+  var mime = String(body.mime || 'image/jpeg');
+  if (!img || img.length > 7000000 || ['image/jpeg', 'image/png', 'image/webp'].indexOf(mime) < 0) return json_({ ok: false, error: 'bad_image' });
+  var names = (body.names || []).map(function (n) { return String(n).slice(0, 40); }).slice(0, 300).join(', ');
+  var today = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+  var prompt =
+    'This is a GMMTV event poster (Thai/English). Today is ' + today + '. Extract every event on it.\n' +
+    'Output ONLY lines, one per event, in exactly this format (no markdown, no explanation):\n' +
+    'D/M/YYYY HH:MM Event title @Place [Lhan; Lhan] with Artist, Artist\n' +
+    '- Time is 24-hour (06:00 PM = 18:00). Omit the time if the poster has none.\n' +
+    '- Keep the title and place in the poster language, as written, without the date/time, hashtags or footnotes.\n' +
+    '- If the poster shows a LIVE badge with a channel (e.g. TikTok : Name), use that channel as the place, like @TikTok: Name.\n' +
+    '- "Lhans" are the mascots (Anuban Lhan Gem). Put in [ ] only the people on the poster whose name matches this list, spelled exactly like the list: ' + names + '\n' +
+    '- Every other person (actors, singers) goes after "with" separated by commas, using their name as printed.\n' +
+    '- Omit "@Place", "[ ]" or "with" when the poster has none. If the poster has no event, output NOTHING.';
+  var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+    payload: JSON.stringify({
+      model: POSTER_MODEL, max_tokens: 800,
+      messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: mime, data: img } },
+        { type: 'text', text: prompt }
+      ] }]
+    })
+  });
+  var code = res.getResponseCode(), out;
+  try { out = JSON.parse(res.getContentText()); } catch (e) { return json_({ ok: false, error: 'ai_bad_reply' }); }
+  if (code !== 200 || !out.content) return json_({ ok: false, error: 'ai_' + code });
+  var text = out.content.filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n').trim();
+  return json_({ ok: true, text: text });
 }
