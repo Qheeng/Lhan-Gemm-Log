@@ -633,3 +633,40 @@ body.pg .wrap>:not(header):not(.pagev){display:none}
 .pagev .bdhead h2{font-size:26px}
 .brand{cursor:pointer}
 @media(max-width:600px){#homeBtn{display:none}.pagev .modal.bdm{margin-top:10px;padding:16px 14px 14px}}
+
+/* event detail sheet */
+.sev[data-eid]{cursor:pointer}
+.overlay.evo{z-index:60;align-items:flex-end;padding:0}
+.evs{background:#fff;width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;max-height:88dvh;overflow:auto;animation:evup .22s ease-out;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+@keyframes evup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.evgrab{width:42px;height:5px;border-radius:3px;background:#cfe0f5;margin:2px auto 4px;flex:none}
+.evtags{display:flex;gap:5px;flex-wrap:wrap}
+.evt{margin:0;font-size:22px;line-height:1.25;color:#12305c}
+.evwhen{font-size:13px;font-weight:700;color:#5a7399}
+.evrow{display:flex;gap:10px;align-items:flex-start;font-size:14px}.evrow i{font-style:normal;width:28px;height:28px;border-radius:9px;background:#e8f1ff;display:grid;place-items:center;flex:none}.evrow div{padding-top:3px}
+.evwho{display:flex;gap:8px;flex-wrap:wrap}
+.evp{border:0;background:#f1f7ff;border-radius:20px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:700;color:#12305c;cursor:pointer}
+.evp img,.evp .av0{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover;display:grid;place-items:center;color:#fff;font-size:14px;margin:0}
+.evbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.evb{height:44px;border-radius:14px;border:0;background:#e8f1ff;color:#2f78c4;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.evb.pri{background:#2f78c4;color:#fff;box-shadow:0 3px 0 #1f5a9c}
+@media(min-width:601px){.overlay.evo{align-items:center;padding:16px}.evs{border-radius:26px;padding-top:20px}.evgrab{display:none}}
+html[data-theme="dark"] .evs{background:#162844}
+html[data-theme="dark"] .evt{color:#e8f1ff}html[data-theme="dark"] .evwhen{color:#93a9c6}
+html[data-theme="dark"] .evrow{color:#e8f1ff}html[data-theme="dark"] .evrow i,html[data-theme="dark"] .evp,html[data-theme="dark"] .evb{background:#233f69;color:#e8f1ff}
+html[data-theme="dark"] .evb.pri{background:#2f78c4;color:#fff}html[data-theme="dark"] .evgrab{background:#2f5088}
+
+.evs{overscroll-behavior:contain;transition:transform .2s ease-out}
+.evs.full{height:100dvh;max-height:100dvh;border-radius:0;padding-top:calc(10px + env(safe-area-inset-top,0px));animation:none}
+.evpick{font-size:12px;font-weight:700;color:#5a7399;margin-bottom:-4px}
+.evwho{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;touch-action:pan-x pan-y}
+.evwho::-webkit-scrollbar{display:none}
+.evp{flex:none}
+html[data-theme="dark"] .evpick{color:#93a9c6}
+@media(min-width:601px){.evs.full{height:auto;max-height:88dvh;border-radius:26px;padding-top:20px}}
+
+/* event card: lhans on top (layout A) */
+.sev{flex-direction:column;align-items:stretch;gap:6px;padding:12px 14px}
+.sev .sav{padding-right:12px}
+.smore{width:38px;height:38px;border-radius:50%;border:2.5px solid #fff;background:#e8f1ff;color:#2f78c4;font:800 12px 'Anuphan',sans-serif;display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html[data-theme="dark"] .smore{border-color:#1a2a44;background:#27426e;color:#8cc4f5}

@@ -225,7 +225,7 @@ S.profile=id;renderModal(true);drawQr(id);$('shareBtn').hidden=!canShareFiles;
 if(!quiet){if(wasOpen&&!pushIt)hrepl(profileHref(id));else if(!hpush(profileHref(id)))hrepl(profileHref(id))}
 $('overlay').hidden=false;$('mBody').scrollTop=0;$('mClose').focus()}
 function hideProfile(){S.profile=0;S.fromBd=false;S.fromSch=false;S.trail=[];$('overlay').hidden=true}
-function closeProfile(){var was=S.profile;hideProfile();if(was)leaveAll()}
+function closeProfile(){var was=S.profile;if(was&&S.fromSch&&S.schD!=null){var d=hdepth()-S.schD;if(d>0){S.bdKeep=true;hideProfile();try{history.go(-d);return}catch(e){S.bdKeep=false}}hideProfile();showSch(true);hrepl(schHref());return}hideProfile();if(was)leaveAll()}
 // previous / next lhan in the same order as the grid
 // opened from the ranking -> ranking order, from the birthday page -> birthday order, otherwise the grid order; no wrap-around, so #1 has no "previous"
 function navIds(){return S.navList&&S.navList.indexOf(S.profile)>=0?S.navList:gridIds()}
@@ -351,7 +351,7 @@ try{var pid=S.profile,pv={birthday:$('fBirth').value.trim(),guardian:$('fGuard')
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-lid]');if(!t||t.closest('#grid,#chosen,#toast,#schOverlay'))return;var id=+t.getAttribute('data-lid');if(R[id]&&id!==S.profile)openProfile(id,false,t.closest('#top')?rankIds(stats()):null,!!t.closest('#overlay'))});
 // pull down from the top of the page to refresh the data (touch screens)
 (function(){var el=$('ptr'),y0=0,pull=0,on=false,busyR=false,TH=70;
-function openAny(){return !$('schOverlay').hidden||!$('seOverlay').hidden||!$('bdOverlay').hidden||!$('overlay').hidden||!$('loginOverlay').hidden}
+function openAny(){return !$('evOverlay').hidden||!$('seOverlay').hidden||!$('overlay').hidden||!$('loginOverlay').hidden}
 function setP(d){pull=d;el.style.transform='translateY('+(Math.min(d,90)-50)+'px) rotate('+(d*4)+'deg)';el.style.opacity=Math.min(1,d/TH)}
 function reset(){el.classList.add('anim');el.classList.remove('go');el.style.transform='';el.style.opacity='';setTimeout(function(){el.classList.remove('anim')},250)}
 document.addEventListener('touchstart',function(e){on=false;if(busyR||openAny()||e.touches.length!==1)return;if((window.scrollY||document.documentElement.scrollTop)>0)return;y0=e.touches[0].clientY;on=true;el.classList.remove('anim')},{passive:true});
@@ -461,10 +461,10 @@ onSnapshot:function(next,error){subs[col].push({next:next,error:error});if(okOnc
 doc:function(path){var p=path.split('/');if(p[0]==='schedule')return {delete:function(){return write(function(d){d.schedule=d.schedule.filter(function(e){return String(e.id)!==p[1]})},{action:'deleteEvent',id:p[1]})},set:function(x){return write(function(d){d.schedule=d.schedule.map(function(e){return String(e.id)===p[1]?Object.assign({id:e.id},x):e})},{action:'setEvent',id:p[1],ev:x})}};return {delete:function(){return p[0]==='roster'?write(function(d){d.roster=d.roster.filter(function(r){return String(r.id)!==p[1]})},{action:'deleteLhan',id:+p[1]}):write(function(d){d.visits=d.visits.filter(function(v){return String(v.id)!==p[1]})},{action:'delete',id:p[1]})},set:function(x){return write(function(d){d.lhans=d.lhans.filter(function(l){return String(l.id)!==p[1]}).concat({id:+p[1],birthday:x.birthday,guardian:x.guardian,debut:x.debut,first:x.first})},{action:'setInfo',id:+p[1],birthday:x.birthday,guardian:x.guardian,debut:x.debut,first:x.first})}}}});return self}
 // ===== schedule (ตารางงาน) =====
 // Events come from data/schedule.csv (read-only sample / bulk data) plus the database (admin adds and edits them in the page).
-var SCHT={th:{navHome:'หน้าแรก',navHomeB:'🏠 หน้าแรก',navSch:'ตารางงาน',navBd:'วันเกิด',btn:'🗓 ตารางงาน',title:'ตารางงานหลาน',manage:'จัดการ',search:'ค้นหางาน / หลาน',allMon:'ทุกเดือน',cnt:'{n} งาน',addRow:'+ เพิ่มแถว',imp:'นำเข้างานตัวอย่าง {n} งานเข้าระบบ เพื่อให้แก้ไข/ลบได้',impAsk:'นำเข้า {n} งานตัวอย่างเข้าระบบ?',mHint:'แถวสีเหลือง = กำลังจัด · แถวจางคืองานตัวอย่างจากไฟล์ แก้ไม่ได้จนกว่าจะนำเข้า',edit:'แก้ไข',del:'ลบ',week:'สัปดาห์',month:'เดือน',lhan:'ตามหลาน',all:'ทั้งหมด',next:'NEXT UP · งานถัดไป',nowOn:'กำลังจัดอยู่ตอนนี้',inD:'อีก {d} วัน {h} ชม.',inH:'อีก {h} ชม. {m} น.',inM:'อีก {m} นาที',noneDay:'ไม่มีงานในวันนี้',noneL:'ยังไม่มีงานของหลานคนนี้',noneAll:'ยังไม่มีตารางงาน',live:'● LIVE',closed:'งานปิด',upd:'UPDATED',cancel:'ยกเลิก',done:'จบแล้ว',withW:'กับ',cnt:'{n} งาน',liveN:'LIVE',nextL:'ถัดไป {d}',past:'ผ่านมาแล้ว',today:'วันนี้',tmr:'พรุ่งนี้',add:'+ เพิ่มงาน',prevW:'สัปดาห์ก่อน',nextW:'สัปดาห์ถัดไป',prevM:'เดือนก่อน',nextM:'เดือนถัดไป',edit:'แก้ไข',
+var SCHT={th:{evPick:'แตะหลานเพื่อดูประวัติ',evCal:'📅 เพิ่มลงปฏิทิน',evShare:'𝕏 แชร์ไป X',evProf:'ดูประวัติ {n}',evCopied:'คัดลอกข้อความแล้ว',evClose:'ปิด',navHome:'หน้าแรก',navHomeB:'🏠 หน้าแรก',navSch:'ตารางงาน',navBd:'วันเกิด',btn:'🗓 ตารางงาน',title:'ตารางงานหลาน',manage:'จัดการ',search:'ค้นหางาน / หลาน',allMon:'ทุกเดือน',cnt:'{n} งาน',addRow:'+ เพิ่มแถว',imp:'นำเข้างานตัวอย่าง {n} งานเข้าระบบ เพื่อให้แก้ไข/ลบได้',impAsk:'นำเข้า {n} งานตัวอย่างเข้าระบบ?',mHint:'แถวสีเหลือง = กำลังจัด · แถวจางคืองานตัวอย่างจากไฟล์ แก้ไม่ได้จนกว่าจะนำเข้า',edit:'แก้ไข',del:'ลบ',week:'สัปดาห์',month:'เดือน',lhan:'ตามหลาน',all:'ทั้งหมด',next:'NEXT UP · งานถัดไป',nowOn:'กำลังจัดอยู่ตอนนี้',inD:'อีก {d} วัน {h} ชม.',inH:'อีก {h} ชม. {m} น.',inM:'อีก {m} นาที',noneDay:'ไม่มีงานในวันนี้',noneL:'ยังไม่มีงานของหลานคนนี้',noneAll:'ยังไม่มีตารางงาน',live:'● LIVE',closed:'งานปิด',upd:'UPDATED',cancel:'ยกเลิก',done:'จบแล้ว',withW:'กับ',cnt:'{n} งาน',liveN:'LIVE',nextL:'ถัดไป {d}',past:'ผ่านมาแล้ว',today:'วันนี้',tmr:'พรุ่งนี้',add:'+ เพิ่มงาน',prevW:'สัปดาห์ก่อน',nextW:'สัปดาห์ถัดไป',prevM:'เดือนก่อน',nextM:'เดือนถัดไป',edit:'แก้ไข',
 addT:'เพิ่มงาน',editT:'แก้ไขงาน',tabForm:'ฟอร์ม',tabPaste:'วางข้อความ',fDate:'วันที่',fTime:'เวลา',fTitle:'ชื่องาน',fPlace:'สถานที่ / ช่องทางไลฟ์',fLhan:'หลานที่ไป (แตะเลือก)',fWith:'ไปกับ',fFlags:'ป้าย',clear:'ล้างฟอร์ม',save:'บันทึกงาน',del:'ลบงานนี้',needLhan:'เลือกหลานอย่างน้อย 1 คน',needTitle:'ใส่ชื่องานก่อน',needDate:'เลือกวันที่ก่อน',preview:'PREVIEW',
 hint:'หนึ่งบรรทัดต่อหนึ่งงาน เช่น\n26/12 20:30 ชื่องาน @สถานที่ [Jummo; Babii] กับ Junior #live #ปิด',read:'อ่านข้อความ',rows:'ตรวจก่อนบันทึก · พบ {n} งาน',saveN:'บันทึก {n} งาน',unknown:'ไม่พบหลาน: {n} (จะข้ามชื่อนี้)',bad:'อ่านบรรทัดนี้ไม่ได้ (ต้องขึ้นต้นด้วยวัน/เดือน เวลา)',noRows:'ยังไม่มีบรรทัดที่อ่านได้',confirmDel:'ลบงานนี้?',sample:'ตัวอย่างจากไฟล์ (แก้ไม่ได้ในหน้านี้)',failed:'บันทึกไม่สำเร็จ'},
-en:{navHome:'Home',navHomeB:'🏠 Home',navSch:'Schedule',navBd:'Birthdays',btn:'🗓 Schedule',title:'Lhan schedule',manage:'Manage',search:'Search event / lhan',allMon:'All months',cnt:'{n} events',addRow:'+ Add row',imp:'Import {n} sample events so they can be edited/deleted',impAsk:'Import {n} sample events into the system?',mHint:'Yellow row = happening now · faded rows are sample events from the file and cannot be edited until imported',edit:'Edit',del:'Delete',week:'Week',month:'Month',lhan:'By lhan',all:'All',next:'NEXT UP',nowOn:'Happening now',inD:'In {d}d {h}h',inH:'In {h}h {m}m',inM:'In {m} min',noneDay:'No events on this day',noneL:'No events for this lhan yet',noneAll:'No schedule yet',live:'● LIVE',closed:'Closed event',upd:'UPDATED',cancel:'Cancelled',done:'Ended',withW:'with',cnt:'{n} events',liveN:'LIVE',nextL:'Next {d}',past:'Earlier',today:'Today',tmr:'Tomorrow',add:'+ Add event',prevW:'Previous week',nextW:'Next week',prevM:'Previous month',nextM:'Next month',edit:'Edit',
+en:{evPick:'Tap a lhan to view their profile',evCal:'📅 Add to calendar',evShare:'𝕏 Share on X',evProf:'View {n}',evCopied:'Copied to clipboard',evClose:'Close',navHome:'Home',navHomeB:'🏠 Home',navSch:'Schedule',navBd:'Birthdays',btn:'🗓 Schedule',title:'Lhan schedule',manage:'Manage',search:'Search event / lhan',allMon:'All months',cnt:'{n} events',addRow:'+ Add row',imp:'Import {n} sample events so they can be edited/deleted',impAsk:'Import {n} sample events into the system?',mHint:'Yellow row = happening now · faded rows are sample events from the file and cannot be edited until imported',edit:'Edit',del:'Delete',week:'Week',month:'Month',lhan:'By lhan',all:'All',next:'NEXT UP',nowOn:'Happening now',inD:'In {d}d {h}h',inH:'In {h}h {m}m',inM:'In {m} min',noneDay:'No events on this day',noneL:'No events for this lhan yet',noneAll:'No schedule yet',live:'● LIVE',closed:'Closed event',upd:'UPDATED',cancel:'Cancelled',done:'Ended',withW:'with',cnt:'{n} events',liveN:'LIVE',nextL:'Next {d}',past:'Earlier',today:'Today',tmr:'Tomorrow',add:'+ Add event',prevW:'Previous week',nextW:'Next week',prevM:'Previous month',nextM:'Next month',edit:'Edit',
 addT:'Add event',editT:'Edit event',tabForm:'Form',tabPaste:'Paste text',fDate:'Date',fTime:'Time',fTitle:'Event name',fPlace:'Place / live channel',fLhan:'Lhans going (tap to pick)',fWith:'With',fFlags:'Labels',clear:'Clear',save:'Save event',del:'Delete this event',needLhan:'Pick at least one lhan',needTitle:'Enter the event name',needDate:'Pick a date',preview:'PREVIEW',
 hint:'One event per line, for example\n26/12 20:30 Event name @Place [Jummo; Babii] with Junior #live #closed',read:'Read text',rows:'Check before saving · {n} found',saveN:'Save {n} events',unknown:'Lhan not found: {n} (will be skipped)',bad:'Cannot read this line (start with day/month and time)',noRows:'No readable lines yet',confirmDel:'Delete this event?',sample:'Sample from the file (cannot be edited here)',failed:'Could not save'}};
 function SL(k,v){if(!SCHT)return '';var s=(SCHT[S.lang]||SCHT.th)[k]||'';if(v)for(var x in v)s=s.replace('{'+x+'}',v[x]);return s}
@@ -494,14 +494,15 @@ function countdown(e){var ms=evStart(e).getTime()-Date.now();if(ms<=0)return SL(
 function avEl(id){if(id<=BUILTIN_N)return h('img',{src:img(id),alt:nm(id),'data-lid':String(id),loading:'lazy'});var s=h('span',{class:'av0','data-lid':String(id),text:initial(nm(id))});s.style.background=cl(id);return s}
 function evTags(e,st){var a=[];if(e.live)a.push(h('span',{class:'stag tl',text:SL('live')}));if(e.closed)a.push(h('span',{class:'stag tc',text:SL('closed')}));if(e.updated)a.push(h('span',{class:'stag tu',text:SL('upd')}));if(e.cancelled)a.push(h('span',{class:'stag tx',text:SL('cancel')}));else if(st==='done')a.push(h('span',{class:'stag td',text:SL('done')}));return a}
 function evCard(e,opt){opt=opt||{};var st=evState(e),ids=e.ids.slice(0,6);
-var kids=[h('div',{class:'sav'},ids.map(avEl))];
+var avs=ids.map(avEl);if(e.ids.length>6)avs.push(h('span',{class:'smore',text:'+'+(e.ids.length-6)}));var kids=[h('div',{class:'sav'},avs)];
 var tm=h('div',{class:'stm'},[h('span',{text:e.time||'—'})].concat(evTags(e,st)));
 var bd=h('div',{class:'sbd'},[tm,h('div',{class:'stt',text:e.title})]);
 if(e.place)bd.appendChild(h('div',{class:'spl',text:'📍 '+e.place}));
 if(e.withP)bd.appendChild(h('div',{class:'swp',text:SL('withW')+' '+e.withP}));
 kids.push(bd);
 if(S.owner&&!e.csv&&!opt.noEdit)kids.push(h('button',{type:'button',class:'sed','data-sed':e.id,'aria-label':SL('edit'),text:'✎'}));
-return h('div',{class:'sev'+(st==='done'||st==='cancel'?' done':'')+(st==='now'?' now':'')+(e.csv?' csvev':'')},kids)}
+var cardProps={class:'sev'+(st==='done'||st==='cancel'?' done':'')+(st==='now'?' now':'')+(e.csv?' csvev':'')};if(!opt.noEdit){cardProps['data-eid']=e.id;cardProps.role='button';cardProps.tabindex='0'}
+return h('div',cardProps,kids)}
 function dayHead(iso){return h('div',{class:'sday',text:dayLabel(iso)})}
 function evsOn(iso){return S.sch.filter(function(e){return e.date===iso})}
 function schNav(label,onPrev,onNext,pl,nl){var t=h('div',{class:'snav'},[h('button',{type:'button',class:'round',onclick:onPrev,'aria-label':pl,text:'‹'}),h('b',{text:label}),h('button',{type:'button',class:'round',onclick:onNext,'aria-label':nl,text:'›'})]);return t}
@@ -571,11 +572,11 @@ window.addEventListener('mousemove',function(e){if(!d)return;var dx=e.clientX-d.
 window.addEventListener('mouseup',function(){if(d&&d.m){var k=function(e){e.stopPropagation();e.preventDefault()};window.addEventListener('click',k,true);setTimeout(function(){window.removeEventListener('click',k,true)},0)}d=null});
 b.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest('.schips'))e.preventDefault()})})();
 function schHref(){return homeUrl()+'#schedule'}
-function showSch(keep){if(!keep){S.schTab='week';S.schDay=isoToday();S.schMon='';S.schLhan=0;S.schScroll=0}renderSch();$('schOverlay').hidden=false;window.scrollTo(0,keep?(S.schScroll||0):0)}
-function hideSch(){$('schOverlay').hidden=true;$('seOverlay').hidden=true}
+function showSch(keep){var rt=keep&&S.evRet;S.evRet=keep?S.evRet:'';if(!keep){S.schTab='week';S.schDay=isoToday();S.schMon='';S.schLhan=0;S.schScroll=0}renderSch();$('schOverlay').hidden=false;window.scrollTo(0,keep?(S.schScroll||0):0);if(rt){S.evRet='';setTimeout(function(){showEv(rt)},0)}}
+function hideSch(){$('evOverlay').hidden=true;$('schOverlay').hidden=true;$('seOverlay').hidden=true}
 function openSch(){var o=!$('bdOverlay').hidden;if(o)hideBd();showSch(false);if(o||!hpush(schHref()))hrepl(schHref())}
 function closeSch(){var was=!$('schOverlay').hidden;hideSch();if(was)leaveAll()}
-function schOpen(id,list){S.schScroll=window.scrollY;hideSch();openProfile(id,false,list&&list.length>1?list:null);S.fromSch=true;renderModal(false)}
+function schOpen(id,list){S.schScroll=window.scrollY;S.schD=hdepth();hideSch();openProfile(id,false,list&&list.length>1?list:null);S.fromSch=true;renderModal(false)}
 // ----- admin editor -----
 function seText(){var t=S.seEdit?SL('editT'):SL('addT');$('seTitle').textContent=t;$('seTabForm').textContent=SL('tabForm');$('seTabPaste').textContent=SL('tabPaste');
 [['lDate','fDate'],['lTime','fTime'],['lTitle','fTitle'],['lPlace','fPlace'],['lLhan','fLhan'],['lWith','fWith'],['lFlags','fFlags']].forEach(function(p){$(p[0]).textContent=SL(p[1])});
@@ -618,7 +619,7 @@ async function saveRows(){var good=S.spRows.filter(function(r){return !r.err&&r.
 try{for(var i=0;i<good.length;i++){var r=good[i];await db.collection('schedule').add({date:r.date,time:r.time,title:r.title,place:r.place||'',ids:r.ids,with:r.withP||'',live:!!r.flags.live,closed:!!r.flags.closed,updated:!!r.flags.updated,cancelled:!!r.flags.cancelled})}
 toast(T().saved);S.schDay=good.length?good[0].date:S.schDay;S.schMon='';closeSe()}catch(err){toast(SL('failed'))}b.disabled=false}
 function goHome(){var a=anyOpen();hideSch();hideBd();if(a)leaveAll();window.scrollTo({top:0,behavior:'smooth'})}
-function anyOpen(){return ['schOverlay','seOverlay','bdOverlay','overlay','loginOverlay'].some(function(i){return !$(i).hidden})}
+function anyOpen(){return ['evOverlay','schOverlay','seOverlay','bdOverlay','overlay','loginOverlay'].some(function(i){return !$(i).hidden})}
 // mobile bottom bar: add an entry here to add a button (items share the width; more than 5 scroll sideways)
 var NAV_IC={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',cal:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2',bd:'M12 3v3M5 12h14v8H5zM3 20h18M7 12V9h10v3'};
 var NAV=[{k:'navHome',ic:'home',go:function(){goHome()},cur:true},{k:'navSch',ic:'cal',go:function(){if($('schOverlay').hidden)openSch()}},{k:'navBd',ic:'bd',go:function(){if($('bdOverlay').hidden)openBd()}}];
@@ -629,6 +630,47 @@ $('homeBtn').classList.toggle('on',cur==='home'&&false);$('schBtn').classList.to
 (function(){var o=new MutationObserver(syncPg);['bdOverlay','schOverlay','overlay'].forEach(function(i){o.observe($(i),{attributes:true,attributeFilter:['hidden']})});
 $('homeBtn').addEventListener('click',function(){goHome()});
 document.querySelector('.brand').addEventListener('click',function(){goHome()})})();
+// event detail sheet
+function evById(id){return S.sch.filter(function(x){return String(x.id)===String(id)})[0]}
+function evWhen(e){var st=evState(e),r=dayLabel(e.date)+(e.time?' · '+e.time:'');return r+' · '+(st==='cancel'?SL('cancel'):st==='done'?SL('done'):countdown(e))}
+function evIcs(e){var p=e.date.split('-'),t=(e.time||'00:00').split(':'),a=new Date(+p[0],+p[1]-1,+p[2],+t[0],+t[1]),b=new Date(a.getTime()+EV_MS),f=function(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'},
+ x=function(v){return String(v).replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n')};
+return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lhan Gemm Cafe Log//EN','BEGIN:VEVENT','UID:'+e.id+'@lhan-gemm-log','DTSTAMP:'+f(new Date()),'DTSTART:'+f(a),'DTEND:'+f(b),'SUMMARY:'+x(e.title+' · '+e.ids.map(nm).join(', ')),'LOCATION:'+x(e.place||''),'DESCRIPTION:'+x(e.withP?SL('withW')+' '+e.withP:''),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function evSaveIcs(e){var u=URL.createObjectURL(new Blob([evIcs(e)],{type:'text/calendar'})),a=h('a',{href:u,download:'event-'+e.date+'.ics'});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function evTagOf(id){return '#'+nm(id).toUpperCase().replace(/[^\p{L}\p{N}]/gu,'')}
+function evShareIt(e){var tags=e.ids.map(evTagOf).join(' '),txt=e.title+'\n'+evWhen(e)+(e.place?'\n📍 '+e.place:'');if(txt.length+tags.length+2>275)txt=txt.slice(0,Math.max(0,273-tags.length))+'…';txt+='\n'+tags;
+var u='https://x.com/intent/post?text='+encodeURIComponent(txt);if(!window.open(u,'_blank','noopener'))location.href=u}
+function showEv(id){var e=evById(id);if(!e)return;var st=evState(e),box=$('evBody');box.textContent='';box.appendChild(h('div',{class:'evgrab'}));
+var tg=evTags(e,st);if(tg.length)box.appendChild(h('div',{class:'evtags'},tg));
+box.appendChild(h('h2',{class:'evt',text:e.title}));box.appendChild(h('div',{class:'evwhen',text:evWhen(e)}));
+if(e.place)box.appendChild(h('div',{class:'evrow'},[h('i',{text:'📍'}),h('div',{text:e.place})]));
+if(e.withP)box.appendChild(h('div',{class:'evrow'},[h('i',{text:'👥'}),h('div',{text:SL('withW')+' '+e.withP})]));
+if(e.ids.length>1)box.appendChild(h('div',{class:'evpick',text:SL('evPick')}));
+var who=h('div',{class:'evwho'});e.ids.forEach(function(i){var b=h('button',{type:'button',class:'evp','data-pid':String(i)},[avEl(i),h('span',{text:nm(i)})]);b.querySelector('[data-lid]').removeAttribute('data-lid');who.appendChild(b)});box.appendChild(who);
+var ac=h('div',{class:'evbtns'}),c1=h('button',{type:'button',class:'evb',text:SL('evCal')}),c2=h('button',{type:'button',class:'evb',text:SL('evShare')});
+c1.addEventListener('click',function(){evSaveIcs(e)});c2.addEventListener('click',function(){evShareIt(e)});ac.appendChild(c1);ac.appendChild(c2);box.appendChild(ac);
+if(S.owner&&!e.csv){var ed=h('button',{type:'button',class:'evb',text:'✎ '+SL('edit')});ed.addEventListener('click',function(){hideEv();openSe(e)});box.appendChild(ed)}
+if(e.ids.length===1){var pr=h('button',{type:'button',class:'evb pri',text:SL('evProf',{n:nm(e.ids[0])})});pr.addEventListener('click',function(){S.evRet=e.id;hideEv();schOpen(e.ids[0],null)});box.appendChild(pr)}
+S.evCur=e.id;box.classList.remove('full');box.style.transform='';
+$('evOverlay').hidden=false}
+function hideEv(){$('evOverlay').hidden=true;$('evBody').classList.remove('full');$('evBody').style.transform=''}
+(function(){var sh=$('evBody'),t=null;
+sh.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;t={y:e.touches[0].clientY,x:e.touches[0].clientX,mode:'',dy:0,t:Date.now(),full:sh.classList.contains('full')}},{passive:true});
+sh.addEventListener('touchmove',function(e){if(!t)return;var dy=e.touches[0].clientY-t.y,dx=e.touches[0].clientX-t.x;
+if(!t.mode){if(Math.abs(dy)<8&&Math.abs(dx)<8)return;if(Math.abs(dx)>Math.abs(dy)||e.target.closest&&e.target.closest('.evwho')&&Math.abs(dx)>3){t.mode='x';return}
+if(t.full){t.mode=(dy>0&&sh.scrollTop<=0)?'drag':'scroll'}else{t.mode=(dy>0||sh.scrollHeight<=sh.clientHeight+1||dy<0)?'drag':'scroll'}}
+if(t.mode!=='drag')return;t.dy=dy;e.preventDefault();if(dy>0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'}},{passive:false});
+function end(){if(!t)return;var m=t.mode,dy=t.dy,v=Math.abs(dy)/Math.max(1,Date.now()-t.t),full=t.full;t=null;sh.style.transition='';
+if(m!=='drag'){return}
+if(dy<-40&&!full){sh.style.transform='';sh.classList.add('full');return}
+if(dy>90||(dy>30&&v>.5)){if(full){sh.style.transform='';sh.classList.remove('full')}else hideEv();return}
+sh.style.transform=''}
+sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);
+sh.addEventListener('wheel',function(e){var c=e.target.closest&&e.target.closest('.evwho');if(c&&c.scrollWidth>c.clientWidth){c.scrollLeft+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault()}},{passive:false})})();
+$('evOverlay').addEventListener('click',function(ev){if(ev.target===$('evOverlay')){hideEv();return}var p=ev.target.closest('[data-pid]');if(p){var id=+p.getAttribute('data-pid');S.evRet=S.evCur;hideEv();schOpen(id,null)}});
+$('evOverlay').addEventListener('keydown',function(ev){if(ev.key==='Escape'){ev.stopPropagation();hideEv()}});
+$('schBody').addEventListener('click',function(ev){if(ev.target.closest('[data-sed],[data-lid]'))return;var c=ev.target.closest('[data-eid]');if(c)showEv(c.getAttribute('data-eid'))});
+$('schBody').addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var c=ev.target.closest&&ev.target.closest('[data-eid]');if(c&&ev.target===c)showEv(c.getAttribute('data-eid'))});
 function schApplyText(){renderNav();$('homeBtn').textContent=SL('navHomeB');$('schBtn').textContent=SL('btn');$('schClose').setAttribute('aria-label',T().close||'×')}
 function subscribe(){
 db.collection('visits').onSnapshot(function(snap){S.apiVisits=snap.docs.map(validVisit).filter(Boolean);mergeData();if(!snap.metadata.fromCache){S.loaded=true;S.slow=false;clearTimeout(slowT)}
